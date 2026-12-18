@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:14:23.010Z",
+ "updated": "2026-12-18T16:34:11.028Z",
  "cards": [
   {
    "id": "t1",
@@ -10,6 +10,16 @@
    "note": "",
    "tag": "",
    "progress": 100
+  },
+  {
+   "id": "t9",
+   "frente": "tax",
+   "status": "entregue",
+   "code": "LV-01",
+   "title": "Tela de Importação de DFs no Live",
+   "note": "",
+   "tag": "",
+   "progress": 0
   },
   {
    "id": "t8",
@@ -80,16 +90,6 @@
    "note": "OK, testando",
    "tag": "",
    "progress": 90
-  },
-  {
-   "id": "t9",
-   "frente": "tax",
-   "status": "fila",
-   "code": "LV-01",
-   "title": "Tela de Importação de DFs no Live",
-   "note": "",
-   "tag": "",
-   "progress": 0
   },
   {
    "id": "s1",
