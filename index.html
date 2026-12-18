@@ -357,9 +357,8 @@ async function fetchRemote(useEtag){
   const r = await ghFetch(GH_API + '?ref=' + GH.branch, {}, useEtag && etag ? {'If-None-Match': etag} : {});
   if(r.status === 304) return null;
   if(!r.ok){ const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
-  etag = r.headers.get('ETag');
   const j = await r.json();
-  return {sha: j.sha, data: JSON.parse(b64decode(j.content))};
+  return {sha: j.sha, data: JSON.parse(b64decode(j.content)), etag: r.headers.get('ETag')};
 }
 // Sem a API (limite de acessos estourado, rede bloqueada): lê a cópia servida junto com a página.
 async function fetchStatic(){
@@ -446,7 +445,7 @@ async function pushNow(){
       if(r.status === 409 || r.status === 422){
         // Outra pessoa gravou antes: junta as duas mudanças e tenta de novo.
         const rem = await fetchRemote(false);
-        state = mergeCards(base, state, rem.data); base = rem.data; remoteSha = rem.sha;
+        state = mergeCards(base, state, rem.data); base = rem.data; remoteSha = rem.sha; etag = rem.etag;
         render(); continue;
       }
       if(r.status === 401){
@@ -472,12 +471,16 @@ async function pushNow(){
 }
 
 // Busca o que os outros gravaram. Sem mudanças pendentes, a versão do GitHub passa a valer.
+let refreshing = false;
 async function refresh(first){
-  if(saving || dirty || saveTimer) return;
+  if(saving || dirty || saveTimer || refreshing) return;
+  refreshing = true;
   try{
     const rem = await fetchRemote(loaded);
     if(!rem){ return; }
-    if(rem.sha === remoteSha) return;
+    if(saving || dirty || saveTimer) return;          // alguém mexeu enquanto buscava: fica para a próxima
+    if(rem.sha === remoteSha){ etag = rem.etag; return; }
+    etag = rem.etag;
     const pending = loaded ? null : (() => { try{ return JSON.parse(store.getItem(PENDING_KEY)); }catch(e){ return null; } })();
     if(pending && pending.state && !(pending.base && sameCards(pending.base, pending.state))){
       // Mudanças que ficaram neste navegador (ex.: feitas sem conexão): junta com a versão atual.
@@ -501,6 +504,8 @@ async function refresh(first){
       try{ const d = await fetchStatic(); if(!loaded){ state = d; render(); } }catch(e){}
       setSync('Sem acesso ao GitHub agora; mostrando a última cópia publicada', 'warn');
     }
+  }finally{
+    refreshing = false;
   }
 }
 
