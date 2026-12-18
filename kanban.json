@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:14:07.690Z",
+ "updated": "2026-12-18T16:01:16.325Z",
  "cards": [
   {
    "id": "t1",
@@ -10,6 +10,46 @@
    "note": "",
    "tag": "",
    "progress": 100
+  },
+  {
+   "id": "t8",
+   "frente": "tax",
+   "status": "entregue",
+   "code": "LV-02",
+   "title": "Liberar o Débito no Live",
+   "note": "Parcial",
+   "tag": "",
+   "progress": 50
+  },
+  {
+   "id": "t7",
+   "frente": "tax",
+   "status": "entregue",
+   "code": "LV-12",
+   "title": "Débito por tributo",
+   "note": "Parcial",
+   "tag": "",
+   "progress": 50
+  },
+  {
+   "id": "t6",
+   "frente": "tax",
+   "status": "entregue",
+   "code": "LV-03",
+   "title": "Ocorrências da família A na ingestão",
+   "note": "OK, testando",
+   "tag": "",
+   "progress": 90
+  },
+  {
+   "id": "t5",
+   "frente": "tax",
+   "status": "entregue",
+   "code": "LV-10",
+   "title": "Apuração IBS/CBS (PCONT) no Live",
+   "note": "OK, testando",
+   "tag": "",
+   "progress": 90
   },
   {
    "id": "t2",
@@ -40,46 +80,6 @@
    "note": "OK, testando",
    "tag": "",
    "progress": 90
-  },
-  {
-   "id": "t5",
-   "frente": "tax",
-   "status": "testes",
-   "code": "LV-10",
-   "title": "Apuração IBS/CBS (PCONT) no Live",
-   "note": "OK, testando",
-   "tag": "",
-   "progress": 90
-  },
-  {
-   "id": "t6",
-   "frente": "tax",
-   "status": "testes",
-   "code": "LV-03",
-   "title": "Ocorrências da família A na ingestão",
-   "note": "OK, testando",
-   "tag": "",
-   "progress": 90
-  },
-  {
-   "id": "t7",
-   "frente": "tax",
-   "status": "andamento",
-   "code": "LV-12",
-   "title": "Débito por tributo",
-   "note": "Parcial",
-   "tag": "",
-   "progress": 50
-  },
-  {
-   "id": "t8",
-   "frente": "tax",
-   "status": "andamento",
-   "code": "LV-02",
-   "title": "Liberar o Débito no Live",
-   "note": "Parcial",
-   "tag": "",
-   "progress": 50
   },
   {
    "id": "t9",
