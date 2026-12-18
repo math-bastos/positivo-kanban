@@ -381,7 +381,7 @@ function mergeCards(baseS, localS, remoteS){
     out.push(changed.has(c.id) ? L.get(c.id) : c); seen.add(c.id);
   }
   for(const c of localS.cards) if(changed.has(c.id) && !seen.has(c.id) && !B.has(c.id)) out.push(c);
-  return {...remoteS, updated: localS.updated, cards: out};
+  return structuredClone({...remoteS, updated: localS.updated, cards: out});
 }
 const sameCards = (a, b) => JSON.stringify(a.cards) === JSON.stringify(b.cards);
 
@@ -489,7 +489,7 @@ async function refresh(first){
     }
     const wasLoaded = loaded;
     const local = (base && !sameCards(base, state)) ? state : null;
-    state = local ? mergeCards(base, local, rem.data) : rem.data;
+    state = local ? mergeCards(base, local, rem.data) : structuredClone(rem.data);
     base = rem.data; remoteSha = rem.sha; loaded = true;
     if(!local) clearPending();
     render();
