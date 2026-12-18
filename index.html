@@ -14,9 +14,9 @@
   :root{
     color-scheme:light;
     --navy:#0a2145; --coral:#e85757; --teal:#358493;
-    /* Papéis: primário = ação principal (coral da marca escurecido p/ contraste AA com texto branco);
+    /* Papéis: primário = ação principal (teal da marca, 5,8:1 com texto branco; coral fica só na marca);
        perigo = só ações destrutivas; foco = anel de teclado. Vermelho nunca significa outra coisa. */
-    --primary:#c8423f; --primary-hover:#a93330; --on-primary:#ffffff;
+    --primary:#1f6f7c; --primary-hover:#185a65; --on-primary:#ffffff;
     --danger:#b42318; --danger-soft:#fdecea; --danger-solid:#b42318;
     --focus:#1f6f7c; --line-strong:#c3cad7;
     --bg:#f5f6f9; --panel:#ffffff; --panel-2:#f6f7fa; --ink:#1d2433; --muted:#5f6b7e; --line:#e6e8ef;
@@ -34,7 +34,7 @@
   :root[data-mode=dark]{
     color-scheme:dark;
     --bg:#0a1222; --panel:#111b2e; --panel-2:#0d1627; --ink:#e6ebf4; --muted:#9aa6ba; --line:#22304a;
-    --primary:#c8423f; --primary-hover:#d6524e; --on-primary:#ffffff;
+    --primary:#1f6f7c; --primary-hover:#23798a; --on-primary:#ffffff;
     --danger:#ff8a80; --danger-soft:#3a1d24; --danger-solid:#c0392b;
     --focus:#8fd3df; --line-strong:#3a4a66;
     --field:#0d1627; --chip:#1e2b44; --hover:#1a263d; --over:#12323a; --overline:#358493;
@@ -170,7 +170,7 @@
   /* ---------- Janela de edição ---------- */
   .modal-bg{position:fixed;inset:0;background:rgba(5,12,25,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
   .modal-bg.open{display:flex}
-  .modal{max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--coral);border-radius:14px;width:min(520px,100%);padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .modal{max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:14px;width:min(520px,100%);padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
   .modal h3{margin:0 0 14px;font-size:19px}
   .actions-top h3{margin:0 auto 0 0;align-self:center}
   .actions.actions-top{position:sticky;top:-20px;z-index:5;background:var(--panel);margin:-20px -22px 14px;padding:20px 22px 14px;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0;flex-wrap:wrap;align-items:center}
