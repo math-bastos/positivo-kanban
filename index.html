@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" data-own>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-own>
+<title data-own>Positivo · Projeto Splithub</title>
+<meta name="claude:search" content="Quadro kanban editável das atividades de três frentes de projeto (Tax-rs, Splithub Middleware e Add-on SAP). Cartões coloridos por frente, arrastáveis entre as colunas Na fila, Em andamento, Em testes, Travado e Concluído, com resumo por status no topo, nas cores da NextAge e com tema claro e escuro. Parecido com um Trello ou quadro de status de projeto." data-own>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-own>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-own>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet" data-own>
+<style data-own>
+  /* Identidade NextAge: azul-marinho #0a2145, coral #e85757, verde-azulado #358493; Anek Bangla (títulos) + Cabin (texto).
+     Tema claro por padrão; html[data-mode=dark] troca as variáveis. */
+  :root{
+    color-scheme:light;
+    --navy:#0a2145; --coral:#e85757; --coral-2:#ff5a5a; --teal:#358493;
+    --bg:#f5f6f9; --panel:#ffffff; --panel-2:#f6f7fa; --ink:#1d2433; --muted:#5f6b7e; --line:#e6e8ef;
+    --field:#fafbfc; --chip:#e8ebf1; --hover:#f1f3f7; --over:#e4f1f4; --overline:#91b9c0;
+    --band:#0a2145; --band-ink:#ffffff; --band-muted:rgba(255,255,255,.68); --band-line:rgba(255,255,255,.16);
+    --tax:#14305c; --tax-soft:#e6ebf4;
+    --split:#358493; --split-soft:#e4f1f4;
+    --sap:#e85757; --sap-soft:#fdeeee;
+    --fila:#8a93a6; --andamento:#3a7bd5; --testes:#7b5cc4; --travado:#c62828; --entregue:#2f8f6b;
+    --travado-bg:#fff7f7; --travado-soft:#fdeaea;
+    --shadow:0 1px 2px rgba(10,33,69,.05); --shadow-hi:0 6px 18px rgba(10,33,69,.12);
+    --radius:12px;
+  }
+  :root[data-mode=dark]{
+    color-scheme:dark;
+    --bg:#0a1222; --panel:#111b2e; --panel-2:#0d1627; --ink:#e6ebf4; --muted:#9aa6ba; --line:#22304a;
+    --field:#0d1627; --chip:#1e2b44; --hover:#1a263d; --over:#12323a; --overline:#358493;
+    --band:#07101f; --band-line:rgba(255,255,255,.10);
+    --tax:#86a8e6; --tax-soft:#1a2a4a;
+    --split:#62b6c5; --split-soft:#11313a;
+    --sap:#ff7b7b; --sap-soft:#3a1d24;
+    --fila:#7d889c; --andamento:#5b9bf0; --testes:#a28be8; --travado:#ff6b6b; --entregue:#4cc495;
+    --travado-bg:#24151a; --travado-soft:#3a1d24;
+    --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-hi:0 6px 18px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Cabin","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;transition:background .2s}
+  h1,h2,h3{font-family:"Anek Bangla","Cabin","Segoe UI",sans-serif}
+  button{font:inherit;cursor:pointer;color:var(--ink)}
+  /* Campos: cor do texto fixa pelo tema e altura que não corta a escrita */
+  input,textarea,select{font-family:inherit;font-size:14px;line-height:1.4;color:var(--ink);-webkit-text-fill-color:var(--ink);background-color:var(--field)}
+  input::placeholder,textarea::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:1}
+  select option{color:var(--ink);background:var(--panel)}
+  .search,.field input,.field select{height:auto;min-height:38px;box-sizing:border-box}
+  .card,.modal,.menu-list{color:var(--ink)}
+
+  /* ---------- Cabeçalho ---------- */
+  header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--band);color:var(--band-ink);padding:12px 24px;border-bottom:3px solid var(--coral)}
+  .logo{height:26px;width:auto;display:block}
+  .divider{width:1px;height:30px;background:var(--band-line)}
+  .ttl h1{font-size:21px;margin:0;font-weight:700;line-height:1.1;color:var(--band-ink);letter-spacing:-.01em}
+  .sub{font-size:12px;color:var(--band-muted);margin-top:2px}
+  .spacer{flex:1}
+  .search{border:1px solid var(--band-line);border-radius:8px;padding:8px 10px;min-width:220px;background:rgba(255,255,255,.08);color:#fff;-webkit-text-fill-color:#fff}
+  .search::placeholder{color:rgba(255,255,255,.6);-webkit-text-fill-color:rgba(255,255,255,.6)}
+  .search:focus{outline:2px solid var(--teal);background:rgba(255,255,255,.12)}
+  .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;color:var(--ink)}
+  .btn:hover{background:var(--hover)}
+  .btn.primary{background:var(--coral);color:#fff;border-color:var(--coral);font-weight:600}
+  .btn.primary:hover{background:var(--coral-2)}
+  .btn.danger{color:var(--travado);border-color:var(--travado-soft)}
+  .top .btn:not(.primary){background:transparent;color:var(--band-ink);border-color:var(--band-line)}
+  .top .btn:not(.primary):hover{background:rgba(255,255,255,.1)}
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none} :root[data-mode=dark] .icon-btn .sun{display:block} :root[data-mode=dark] .icon-btn .moon{display:none}
+  .menu{position:relative}
+  .menu-list{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-hi);padding:6px;min-width:240px;z-index:30}
+  .menu.open .menu-list{display:block}
+  .menu-list button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;color:var(--ink)}
+  .menu-list button:hover{background:var(--hover)}
+
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px 24px}
+  .sum{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;transition:.15s;background:var(--panel);user-select:none}
+  .sum:hover{box-shadow:var(--shadow-hi)}
+  .sum.off{opacity:.4}
+  .sum-head{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;flex-wrap:wrap}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .sum-pct{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;font-size:13px}
+  .stack{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--chip);margin:8px 0 6px}
+  .stack span{display:block;height:100%}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .legend b{color:var(--ink);font-weight:600}
+
+  /* ---------- Quadro ---------- */
+  main{padding:18px 24px 40px;overflow-x:auto}
+  .board{min-width:1180px}
+  .col-title{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--ink);padding:2px 4px 6px;border-bottom:2px solid var(--sc);margin-bottom:2px}
+  .col-title i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .col-title .n{margin-left:auto;background:var(--chip);color:var(--ink);border-radius:10px;padding:1px 8px;font-size:12px}
+
+  .lane{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .lane-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+  .lane-head .bar{width:4px;height:22px;border-radius:2px}
+  .lane-head h2{margin:0;font-size:17px;font-weight:700;line-height:1.1}
+  .lane-head .meta{color:var(--muted);font-size:12px}
+  .lane-head .chev{margin-left:auto;color:var(--muted);transition:transform .15s}
+  .lane.collapsed .chev{transform:rotate(-90deg)}
+  .lane.collapsed .lane-body{display:none}
+  .lane-body{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:12px}
+  .cell{background:var(--panel-2);border-radius:10px;padding:8px;min-height:90px;display:flex;flex-direction:column;gap:8px;transition:background .12s, box-shadow .12s}
+  .cell.over{background:var(--over);box-shadow:inset 0 0 0 2px var(--overline)}
+  .add{border:1px dashed var(--line);background:transparent;border-radius:8px;padding:6px;color:var(--muted);font-size:12px;opacity:0;transition:opacity .12s}
+  .cell:hover .add{opacity:1}
+  .add:hover{background:var(--panel);color:var(--ink)}
+
+  /* ---------- Cartões ---------- */
+  .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:9px;padding:9px 10px 10px;cursor:grab;box-shadow:var(--shadow);transition:box-shadow .12s, transform .12s}
+  .card:hover{box-shadow:var(--shadow-hi);transform:translateY(-1px)}
+  .card.dragging{opacity:.4}
+  .card .row{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+  .code{font-size:11px;font-weight:700;color:var(--c);background:var(--cs);padding:1px 6px;border-radius:5px;font-variant-numeric:tabular-nums}
+  .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:5px}
+  .card .title{font-weight:600;line-height:1.3}
+  .card .note{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.35}
+  .card.st-travado{background:var(--travado-bg)}
+  .flag{font-size:11px;font-weight:600;padding:0 6px;border-radius:5px}
+  .flag.travado{color:var(--travado);background:var(--travado-soft)}
+  /* Checklist no cartão */
+  .cl-badge{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:600;color:var(--muted);background:var(--chip);border:0;border-radius:5px;padding:2px 7px;font-variant-numeric:tabular-nums}
+  .cl-badge:hover{color:var(--ink)}
+  .cl-badge.done{color:#fff;background:var(--entregue)}
+  .cl-badge svg{width:12px;height:12px}
+  .cl-badge .chev-s{transition:transform .15s} .cl-badge.open .chev-s{transform:rotate(180deg)}
+  .card-cl{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px}
+  .card-cl label{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.35;cursor:pointer}
+  .card-cl input{margin:1px 0 0;width:14px;height:14px;accent-color:var(--teal);flex:none;cursor:pointer}
+  .card-cl .ok span{text-decoration:line-through;color:var(--muted)}
+  /* Checklist na janela de edição */
+  .cl-count{font-weight:500;margin-left:4px}
+  .cl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .cl-list li{display:flex;align-items:center;gap:8px}
+  .cl-list input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;border:0;margin:0;accent-color:var(--teal);flex:none;cursor:pointer}
+  .cl-list input[type=text]{flex:1;min-width:0;min-height:34px;padding:6px 9px;border-radius:7px}
+  .cl-list li.ok input[type=text]{text-decoration:line-through;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+  .cl-del{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:4px 7px;border-radius:6px}
+  .cl-del:hover{color:var(--travado);background:var(--travado-soft)}
+  .cl-add{display:flex;gap:8px;margin-top:6px}
+  .cl-add input{flex:1;min-width:0;border-style:dashed !important}
+
+  .hidden{display:none !important}
+
+  /* ---------- Janela de edição ---------- */
+  .modal-bg{position:fixed;inset:0;background:rgba(5,12,25,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-bg.open{display:flex}
+  .modal{max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--coral);border-radius:14px;width:min(520px,100%);padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .modal h3{margin:0 0 14px;font-size:19px}
+  .field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+  .field label{font-size:12px;color:var(--muted);font-weight:600}
+  .field input,.field textarea,.field select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field)}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--teal);outline-offset:-1px}
+  .field textarea{min-height:70px;resize:vertical}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .field input:not([type=checkbox]),.field select{width:100%;min-width:0}
+  .actions{display:flex;gap:8px;margin-top:6px}
+
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:9px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:60;border-left:3px solid var(--coral)}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  .hint{color:var(--muted);font-size:12px;margin-top:8px}
+  .sync{font-size:12px;margin-left:6px}
+  .sync.ok{color:#7fd3b0} .sync.warn{color:#ffb4b4} .sync.busy{color:var(--band-muted)}
+  .ro-banner.info{background:var(--over);color:var(--ink)}
+  .gh-help{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 10px} .gh-help li{margin:3px 0} .gh-help a{color:var(--teal);font-weight:600}
+  .gh-msg{font-size:13px;color:var(--travado);min-height:18px;margin:4px 0 8px}
+  .ro-banner{background:var(--travado-soft);color:var(--travado);border-bottom:1px solid var(--line);padding:9px 24px;font-size:13px;font-weight:600}
+  .foot{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--muted);font-size:12px}
+
+  @media print{
+    header{position:static} .search,.btn,.menu,.add{display:none !important}
+    main{overflow:visible} .card{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header data-own>
+  <div class="top">
+    <img class="logo" alt="NextAge" src="data:image/png;base64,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">
+    <span class="divider"></span>
+    <div class="ttl"><h1>Positivo</h1><div class="sub">Projeto Splithub · <span id="updated"></span><span class="sync" id="sync"></span></div></div>
+    <div class="spacer"></div>
+    <input class="search" id="search" placeholder="Buscar cartão…" autocomplete="off">
+    <button class="btn icon-btn" id="themeBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="btn" id="ghBtn">Conectar para editar</button>
+    <button class="btn primary" id="newCard">+ Novo cartão</button>
+    <div class="menu" id="menu">
+      <button class="btn" id="menuBtn">Mais ▾</button>
+      <div class="menu-list">
+        <button data-act="connect">Conectar ao GitHub</button>
+        <button data-act="history">Histórico de mudanças (GitHub)</button>
+        <button data-act="export">Exportar dados (JSON)</button>
+        <button data-act="import">Importar dados (JSON)</button>
+      </div>
+    </div>
+    <input type="file" id="fileIn" accept=".json,application/json" class="hidden">
+  </div>
+  <div class="ro-banner hidden" id="roBanner" role="status"></div>
+  <div class="summary" id="summary"></div>
+</header>
+
+<main data-own>
+  <div class="board">
+    <div id="lanes"></div>
+    <div class="hint">Arraste os cartões entre colunas (e entre frentes). Clique num cartão para editar; na janela do cartão dá para montar um checklist, e o contador no cartão abre a lista para marcar os itens. Os dados ficam no GitHub (math-bastos/positivo-kanban): todos veem; quem é colaborador clica em “Conectar para editar” e cada mudança vira um commit, visível em “Mais → Histórico de mudanças”. O quadro se atualiza sozinho a cada 20 s.</div>
+  </div>
+</main>
+
+<div class="modal-bg" id="modalBg" data-own>
+  <form class="modal" id="form" autocomplete="off">
+    <h3 id="formTitle">Editar cartão</h3>
+    <div class="grid2">
+      <div class="field"><label>Código</label><input name="code" placeholder="ex.: LV-05"></div>
+      <div class="field"><label>Área</label><input name="tag" placeholder="ex.: Backend, Front" list="tags"></div>
+    </div>
+    <datalist id="tags"><option>Backend</option><option>Front</option></datalist>
+    <div class="field"><label>Atividade</label><input name="title" required></div>
+    <div class="field"><label>Observação</label><textarea name="note" placeholder="O que falta, quem depende, próximo passo…"></textarea></div>
+    <div class="field"><label>Checklist<span class="cl-count" id="clCount"></span></label>
+      <ul class="cl-list" id="clList"></ul>
+      <div class="cl-add"><input type="text" id="clNew" placeholder="Novo item do checklist (Enter para adicionar)"><button type="button" class="btn" id="clAddBtn">Adicionar</button></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Frente</label><select name="frente" id="selFrente"></select></div>
+      <div class="field"><label>Status</label><select name="status" id="selStatus"></select></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn danger" id="delBtn">Excluir</button>
+      <div class="spacer"></div>
+      <button type="button" class="btn" id="cancelBtn">Cancelar</button>
+      <button type="submit" class="btn primary">Salvar</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal-bg" id="ghBg" data-own>
+  <form class="modal" id="ghForm" autocomplete="off">
+    <h3>Conectar ao GitHub para editar</h3>
+    <p class="gh-help">Qualquer pessoa com o link vê o quadro. Para mudar, sua conta do GitHub precisa ser <b>colaboradora</b> do repositório <b>math-bastos/positivo-kanban</b> (o convite chega por e-mail) e você usa um token pessoal:</p>
+    <ol class="gh-help">
+      <li>Abra <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Kanban%20Positivo" target="_blank" rel="noopener">github.com · novo token (classic)</a>. O escopo <b>public_repo</b> já vem marcado.</li>
+      <li>Escolha a validade, clique em <b>Generate token</b> e copie o token.</li>
+      <li>Cole abaixo. Ele fica guardado só neste navegador; cada mudança vira um commit com o seu nome.</li>
+    </ol>
+    <div class="field"><label>Token do GitHub</label><input type="password" id="ghToken" placeholder="ghp_…" autocomplete="off" spellcheck="false"></div>
+    <div class="gh-msg" id="ghMsg" role="status"></div>
+    <div class="actions"><div class="spacer"></div><button type="button" class="btn" id="ghCancel">Cancelar</button><button type="submit" class="btn primary">Conectar</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" data-own></div>
+<!-- Cópia de reserva dos dados, usada só se o GitHub não responder. Os dados de verdade ficam em kanban.json. -->
+<script type="application/json" id="seed" data-own>
+{"updated":"2026-12-16T18:55:18.335Z","cards":[{"id":"t1","frente":"tax","status":"entregue","code":"LV-04","title":"Parcialidade do crédito","note":"","tag":"","progress":100},{"id":"t2","frente":"tax","status":"entregue","code":"LV-08","title":"Pagamentos RAD reais","note":"","tag":"","progress":100},{"id":"t3","frente":"tax","status":"entregue","code":"LV-07","title":"Execução RAD (políticas)","note":"","tag":"","progress":100},{"id":"t4","frente":"tax","status":"entregue","code":"LV-11","title":"Inconsistência financeira por tributo","note":"OK, testando","tag":"","progress":90},{"id":"t5","frente":"tax","status":"testes","code":"LV-10","title":"Apuração IBS/CBS (PCONT) no Live","note":"OK, testando","tag":"","progress":90},{"id":"t6","frente":"tax","status":"testes","code":"LV-03","title":"Ocorrências da família A na ingestão","note":"OK, testando","tag":"","progress":90},{"id":"t7","frente":"tax","status":"andamento","code":"LV-12","title":"Débito por tributo","note":"Parcial","tag":"","progress":50},{"id":"t8","frente":"tax","status":"andamento","code":"LV-02","title":"Liberar o Débito no Live","note":"Parcial","tag":"","progress":50},{"id":"t9","frente":"tax","status":"fila","code":"LV-01","title":"Tela de Importação de DFs no Live","note":"","tag":"","progress":0},{"id":"s1","frente":"split","status":"entregue","code":"BE-01","title":"Base da arquitetura","note":"MVP estruturado com stacks e arquitetura base","tag":"Backend","progress":100},{"id":"s5","frente":"split","status":"entregue","code":"BE-05","title":"Fluxo de entrada (leitura, conversão, regras e envio)","note":"","tag":"Backend","progress":100},{"id":"s3","frente":"split","status":"testes","code":"BE-03","title":"Mensageria (sistema gerenciador de fila)","note":"Feito; falta teste massivo no broker e no worker","tag":"Backend","progress":85},{"id":"s6","frente":"split","status":"testes","code":"BE-06","title":"Lotes e carga","note":"Feito; precisa de mais testes de carga","tag":"Backend","progress":85},{"id":"s8","frente":"split","status":"testes","code":"BE-08","title":"Volta: webhooks, guia, comprovante e crédito","note":"Feito; faltam testes e adaptações","tag":"Backend","progress":80},{"id":"q2","frente":"split","status":"andamento","code":"QA-02","title":"Ferramentas de qualidade e segurança · Padilha","note":"Proposta ainda não aprovada: criar e testar cada ferramenta, verificando custos e limites.","tag":"Padilha","checklist":[{"id":"p01","text":"GitHub Actions (ou o do cliente) — pipeline do PR (CI)","done":false},{"id":"p02","text":"Gitleaks (ou o da infra do cliente) — segredos no código","done":false},{"id":"p03","text":"Semgrep — falhas no código (SAST)","done":false},{"id":"p04","text":"OSV-Scanner e lockfile do NuGet — dependências vulneráveis (SCA)","done":false},{"id":"p05","text":"xUnit e Testcontainers no pipeline — testes do backend","done":false},{"id":"p06","text":"Renovate — atualização de dependências","done":false},{"id":"p07","text":"dotnet format e CA1502 — qualidade do código (backend)","done":false},{"id":"p08","text":"SonarQube Community — evolução da qualidade","done":false},{"id":"p09","text":"coverlet, ReportGenerator e diff-cover — cobertura de testes (backend)","done":false},{"id":"p10","text":"ESLint no pipeline — lint (frontend)","done":false},{"id":"p11","text":"tsc --noEmit no pipeline — checagem de tipos (frontend)","done":false},{"id":"p12","text":"Vitest — testes e cobertura (frontend)","done":false},{"id":"p13","text":"Playwright — ponta a ponta (frontend)","done":false},{"id":"p14","text":"Aspire Dashboard — logs e traces","done":false},{"id":"p15","text":"Uptime Kuma — saúde da aplicação","done":false},{"id":"p16","text":"CycloneDX — inventário de pacotes (SBOM)","done":false},{"id":"p17","text":"Dependency-Track — acompanhar pacotes entregues (opcional)","done":false},{"id":"p18","text":"Trivy — imagem de contêiner","done":false},{"id":"p19","text":"ZAP — aplicação rodando (DAST)","done":false},{"id":"p20","text":"pgBackRest ou serviço gerenciado — backup do banco","done":false},{"id":"p21","text":"ZAP (API scan com ataque ativo) e Nuclei — pentest mínimo automatizado, em ambiente local com dados falsos","done":false}]},{"id":"q1","frente":"split","status":"andamento","code":"QA-01","title":"Ferramentas de qualidade e segurança · Maycon","note":"Proposta ainda não aprovada: criar e testar cada ferramenta, verificando custos e limites.","tag":"Maycon","checklist":[{"id":"m01","text":"GitHub Actions (ou o do cliente) — pipeline do PR (CI)","done":false},{"id":"m02","text":"Gitleaks (ou o da infra do cliente) — segredos no código","done":false},{"id":"m03","text":"Semgrep — falhas no código (SAST)","done":false},{"id":"m04","text":"OSV-Scanner e lockfile do NuGet — dependências vulneráveis (SCA)","done":false},{"id":"m05","text":"xUnit e Testcontainers no pipeline — testes do backend","done":false},{"id":"m06","text":"Renovate — atualização de dependências","done":false},{"id":"m07","text":"dotnet format e CA1502 — qualidade do código (backend)","done":false},{"id":"m08","text":"SonarQube Community — evolução da qualidade","done":false},{"id":"m09","text":"coverlet, ReportGenerator e diff-cover — cobertura de testes (backend)","done":false},{"id":"m10","text":"ESLint no pipeline — lint (frontend)","done":false},{"id":"m11","text":"tsc --noEmit no pipeline — checagem de tipos (frontend)","done":false},{"id":"m12","text":"Vitest — testes e cobertura (frontend)","done":false},{"id":"m13","text":"Playwright — ponta a ponta (frontend)","done":false},{"id":"m14","text":"Aspire Dashboard — logs e traces","done":false},{"id":"m15","text":"Uptime Kuma — saúde da aplicação","done":false},{"id":"m16","text":"CycloneDX — inventário de pacotes (SBOM)","done":false},{"id":"m17","text":"Dependency-Track — acompanhar pacotes entregues (opcional)","done":false},{"id":"m18","text":"Trivy — imagem de contêiner","done":false},{"id":"m19","text":"ZAP — aplicação rodando (DAST)","done":false},{"id":"m20","text":"pgBackRest ou serviço gerenciado — backup do banco","done":false},{"id":"m21","text":"ZAP (API scan com ataque ativo) e Nuclei — pentest mínimo automatizado, em ambiente local com dados falsos","done":false}]},{"id":"s2","frente":"split","status":"andamento","code":"BE-02","title":"Banco de dados, estrutura e nomenclaturas","note":"Feito; adaptando alguns itens","tag":"Backend","progress":90},{"id":"s7","frente":"split","status":"andamento","code":"BE-07","title":"API de administração (login, mensagens, reprocessar)","note":"Parcial; falta criação de novos clientes via API","tag":"Backend","progress":70},{"id":"s4","frente":"split","status":"andamento","code":"BE-04","title":"Conector e simulador do SplitHub","note":"Parcial; faltam testes","tag":"Backend","progress":60},{"id":"s10","frente":"split","status":"andamento","code":"BE-10","title":"Conciliação e recuperação","note":"Parcial","tag":"Backend","progress":50},{"id":"s9","frente":"split","status":"andamento","code":"BE-09","title":"De-para configurável","note":"Em construção","tag":"Backend","progress":30},{"id":"s11","frente":"split","status":"andamento","code":"BE-11","title":"Frontend (React)","note":"Em construção","tag":"Front","progress":30},{"id":"f1","frente":"split","status":"andamento","code":"FE-01","title":"Fluxo de telas: RAD","note":"","tag":"Front","progress":40},{"id":"f2","frente":"split","status":"andamento","code":"FE-02","title":"Fluxo de telas: Ingestão de DFs","note":"","tag":"Front","progress":40},{"id":"f3","frente":"split","status":"andamento","code":"FE-03","title":"Fluxo de telas: Garantia de créditos","note":"","tag":"Front","progress":40},{"id":"f4","frente":"split","status":"andamento","code":"FE-04","title":"Fluxo de telas: Configuração","note":"","tag":"Front","progress":40},{"id":"s13","frente":"split","status":"fila","code":"BE-13","title":"Testes massivos","note":"Só após fechar o MVP V1","tag":"Backend","progress":0},{"id":"s14","frente":"split","status":"fila","code":"BE-14","title":"Adaptações e melhorias","note":"Após os testes massivos","tag":"Backend","progress":0},{"id":"s12","frente":"split","status":"fila","code":"BE-12","title":"Integrações reais (sandbox, ERP real, Databricks real)","note":"Futuramente","tag":"Backend","progress":0},{"id":"p1","frente":"sap","status":"entregue","code":"SAP-01","title":"Estudos prévios sobre a implementação","note":"","tag":"","progress":100},{"id":"p2","frente":"sap","status":"entregue","code":"SAP-02","title":"Estudo sobre certificações e selos","note":"","tag":"","progress":100},{"id":"p3","frente":"sap","status":"travado","code":"SAP-03","title":"Liberação do ambiente de homologação (HML)","note":"Aguardando liberação","tag":"","progress":0}]}
+</script>
+
+<script data-own>
+const FRENTES = [
+  {id:'split', name:'Splithub Middleware', c:'var(--split)', cs:'var(--split-soft)'},
+  {id:'sap',   name:'Add-on SAP',          c:'var(--sap)',   cs:'var(--sap-soft)'},
+  {id:'tax',   name:'Tax-rs',              c:'var(--tax)',   cs:'var(--tax-soft)'},
+];
+const STATUS = [
+  {id:'fila',      name:'Na fila',      c:'var(--fila)'},
+  {id:'andamento', name:'Em andamento', c:'var(--andamento)'},
+  {id:'testes',    name:'Em testes',    c:'var(--testes)'},
+  {id:'travado',   name:'Travado',      c:'var(--travado)'},
+  {id:'entregue',  name:'Concluído',    c:'var(--entregue)'},
+];
+const KEY = 'kanban-frentes-positivo-v1';
+const SEED = JSON.parse(document.getElementById('seed').textContent);
+// Armazenamento local protegido: se o navegador bloquear, o quadro funciona sem salvar.
+const store = (() => {
+  try{ const t='__k'; localStorage.setItem(t,t); localStorage.removeItem(t); return localStorage; }
+  catch(e){ const m={}; return {getItem:k=>k in m?m[k]:null, setItem:(k,v)=>{m[k]=String(v)}, removeItem:k=>{delete m[k]}}; }
+})();
+
+/* ---------- Tema claro/escuro ---------- */
+// Segue o tema do claude.ai (data-theme) ou do sistema; o botão fixa uma escolha neste navegador.
+const THEME_KEY = KEY + ':theme';
+const darkMq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+function hostDark(){
+  const t = document.documentElement.getAttribute('data-theme');
+  if(t === 'dark') return true; if(t === 'light') return false;
+  return !!(darkMq && darkMq.matches);
+}
+function applyTheme(){
+  const pick = store.getItem(THEME_KEY);
+  const dark = pick ? pick === 'dark' : hostDark();
+  if(document.documentElement.getAttribute('data-mode') !== (dark ? 'dark' : 'light'))
+    document.documentElement.setAttribute('data-mode', dark ? 'dark' : 'light');
+}
+applyTheme();
+if(darkMq && darkMq.addEventListener) darkMq.addEventListener('change', applyTheme);
+const themeObserver = new MutationObserver(applyTheme);
+themeObserver.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+document.getElementById('themeBtn').onclick = () => {
+  const dark = document.documentElement.getAttribute('data-mode') === 'dark';
+  store.setItem(THEME_KEY, dark ? 'light' : 'dark');
+  applyTheme();
+};
+let state = load();
+let hiddenFrentes = new Set(JSON.parse(store.getItem(KEY+':hidden') || '[]'));
+// Tax-rs sempre abre recolhido; abrir/fechar uma frente vale só até recarregar a página.
+let collapsed = new Set(['tax']);
+let query = '';
+let editingId = null;
+let dragId = null;
+
+/* ---------- Dados no GitHub: kanban.json do repositório, cada mudança vira um commit ---------- */
+const GH = {owner:'math-bastos', repo:'positivo-kanban', path:'kanban.json', branch:'main'};
+const GH_API = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+const TOKEN_KEY = KEY + ':gh-token', PENDING_KEY = KEY + ':pendente';
+let token = store.getItem(TOKEN_KEY) || '';
+let ghLogin = '';
+let remoteSha = null;          // versão do kanban.json que este navegador conhece
+let base = null;               // conteúdo do servidor nessa versão (para juntar mudanças simultâneas)
+let etag = null;
+let saving = false, dirty = false, saveTimer = null, loaded = false;
+let downloadsApi = null;
+
+// Antes de ler do GitHub, mostra a última cópia conhecida (ou os dados embutidos).
+function load(){
+  try{ const p = JSON.parse(store.getItem(KEY + ':pendente')); if(p && p.state && Array.isArray(p.state.cards)) return p.state; }catch(e){}
+  return structuredClone(SEED);
+}
+
+const syncEl = () => document.getElementById('sync');
+function setSync(txt, cls){ const el = syncEl(); el.textContent = txt; el.className = 'sync ' + (cls||''); }
+function showBanner(msg, info){ const b = document.getElementById('roBanner'); b.textContent = msg; b.classList.toggle('info', !!info); b.classList.remove('hidden'); }
+function hideBanner(){ document.getElementById('roBanner').classList.add('hidden'); }
+const hhmm = () => new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+
+function b64encode(str){
+  const bytes = new TextEncoder().encode(str); let bin = '';
+  for(let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function b64decode(b64){
+  const bin = atob(b64.replace(/\s/g,''));
+  return new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0)));
+}
+function ghFetch(url, opts = {}, extra = {}){
+  const headers = {'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', ...extra};
+  if(token) headers.Authorization = 'Bearer ' + token;
+  if(opts.body) headers['Content-Type'] = 'application/json';
+  return fetch(url, {...opts, headers, cache:'no-store'});
+}
+async function fetchRemote(useEtag){
+  const r = await ghFetch(GH_API + '?ref=' + GH.branch, {}, useEtag && etag ? {'If-None-Match': etag} : {});
+  if(r.status === 304) return null;
+  if(!r.ok){ const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+  etag = r.headers.get('ETag');
+  const j = await r.json();
+  return {sha: j.sha, data: JSON.parse(b64decode(j.content))};
+}
+// Sem a API (limite de acessos estourado, rede bloqueada): lê a cópia servida junto com a página.
+async function fetchStatic(){
+  const r = await fetch('kanban.json?t=' + Date.now(), {cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  return await r.json();
+}
+
+// Junta as minhas mudanças (em relação a "base") com o que outra pessoa gravou ("remote"), cartão a cartão.
+function mergeCards(baseS, localS, remoteS){
+  const key = c => JSON.stringify(c);
+  const B = new Map((baseS ? baseS.cards : []).map(c => [c.id, key(c)]));
+  const L = new Map(localS.cards.map(c => [c.id, c]));
+  const changed = new Set([...L].filter(([id, c]) => B.get(id) !== key(c)).map(([id]) => id));
+  const deleted = new Set([...B.keys()].filter(id => !L.has(id)));
+  const out = [], seen = new Set();
+  for(const c of remoteS.cards){
+    if(deleted.has(c.id)) continue;
+    out.push(changed.has(c.id) ? L.get(c.id) : c); seen.add(c.id);
+  }
+  for(const c of localS.cards) if(changed.has(c.id) && !seen.has(c.id) && !B.has(c.id)) out.push(c);
+  return {...remoteS, updated: localS.updated, cards: out};
+}
+const sameCards = (a, b) => JSON.stringify(a.cards) === JSON.stringify(b.cards);
+
+// O que mudou, para a mensagem do commit (aparece no histórico do GitHub).
+function describe(prev, next){
+  const P = new Map((prev ? prev.cards : []).map(c => [c.id, c]));
+  const parts = [];
+  for(const c of next.cards){
+    const o = P.get(c.id); P.delete(c.id);
+    const name = c.code || c.title;
+    if(!o){ parts.push('novo ' + name); continue; }
+    if(JSON.stringify(o) === JSON.stringify(c)) continue;
+    if(o.status !== c.status) parts.push(`${name} → ${st(c.status) ? st(c.status).name : c.status}`);
+    else if(JSON.stringify(o.checklist) !== JSON.stringify(c.checklist) && c.checklist)
+      parts.push(`${name} checklist ${c.checklist.filter(i => i.done).length}/${c.checklist.length}`);
+    else parts.push(name + ' editado');
+  }
+  for(const c of P.values()) parts.push('excluído ' + (c.code || c.title));
+  const msg = parts.length ? parts.slice(0, 6).join(', ') + (parts.length > 6 ? ` e mais ${parts.length - 6}` : '') : 'ordem dos cartões';
+  return 'Quadro: ' + msg;
+}
+
+function keepPending(){ store.setItem(PENDING_KEY, JSON.stringify({state, base, sha: remoteSha})); }
+function clearPending(){ store.removeItem(PENDING_KEY); }
+
+function save(){
+  state.updated = new Date().toISOString();
+  keepPending();
+  renderUpdated();
+  if(!token){
+    setSync('Não salvo para os outros', 'warn');
+    showBanner('Você mudou o quadro sem estar conectado: a mudança está só neste navegador. Clique em “Conectar para editar” para salvar para todos.');
+    return;
+  }
+  dirty = true;
+  setSync('Salvando…', 'busy');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(pushNow, 1200);
+}
+
+async function pushNow(){
+  clearTimeout(saveTimer); saveTimer = null;
+  if(!token || !loaded) return;
+  if(saving){ saveTimer = setTimeout(pushNow, 600); return; }
+  saving = true;
+  try{
+    for(let attempt = 0; attempt < 4; attempt++){
+      dirty = false;
+      if(base && sameCards(base, state)){ clearPending(); setSync('Salvo para todos às ' + hhmm(), 'ok'); return; }
+      const sent = JSON.stringify(state, null, 1) + '\n';
+      const body = {message: describe(base, state), content: b64encode(sent), branch: GH.branch};
+      if(remoteSha) body.sha = remoteSha;
+      const r = await ghFetch(GH_API, {method:'PUT', body: JSON.stringify(body)});
+      if(r.ok){
+        const j = await r.json();
+        remoteSha = j.content.sha; base = JSON.parse(sent); etag = null;
+        if(dirty){ continue; }
+        clearPending(); hideBanner();
+        setSync('Salvo para todos às ' + hhmm(), 'ok');
+        return;
+      }
+      if(r.status === 409 || r.status === 422){
+        // Outra pessoa gravou antes: junta as duas mudanças e tenta de novo.
+        const rem = await fetchRemote(false);
+        state = mergeCards(base, state, rem.data); base = rem.data; remoteSha = rem.sha;
+        render(); continue;
+      }
+      if(r.status === 401){
+        disconnect(true);
+        showBanner('O token do GitHub deste navegador não vale mais (expirou ou foi apagado). A mudança está guardada aqui: conecte de novo para salvar para todos.');
+        return;
+      }
+      if(r.status === 403 || r.status === 404){
+        setSync('Não salvo para os outros', 'warn');
+        showBanner(`Sua conta do GitHub${ghLogin ? ' (@' + ghLogin + ')' : ''} não tem permissão de escrita em ${GH.owner}/${GH.repo}, ou o token não tem o escopo public_repo. Peça ao dono do quadro para te adicionar como colaborador e aceite o convite. A mudança está guardada neste navegador.`);
+        return;
+      }
+      throw new Error('HTTP ' + r.status);
+    }
+    setSync('Não foi possível salvar', 'warn');
+  }catch(err){
+    setSync('Não foi possível salvar (' + (err.message || 'erro de rede') + ')', 'warn');
+    toast('Não foi possível salvar. Tentando de novo em 20 s.');
+    saveTimer = setTimeout(pushNow, 20000);
+  }finally{
+    saving = false;
+  }
+}
+
+// Busca o que os outros gravaram. Sem mudanças pendentes, a versão do GitHub passa a valer.
+async function refresh(first){
+  if(saving || dirty || saveTimer) return;
+  try{
+    const rem = await fetchRemote(loaded);
+    if(!rem){ return; }
+    if(rem.sha === remoteSha) return;
+    const pending = loaded ? null : (() => { try{ return JSON.parse(store.getItem(PENDING_KEY)); }catch(e){ return null; } })();
+    if(pending && pending.state && !(pending.base && sameCards(pending.base, pending.state))){
+      // Mudanças que ficaram neste navegador (ex.: feitas sem conexão): junta com a versão atual.
+      state = mergeCards(pending.base, pending.state, rem.data);
+      base = rem.data; remoteSha = rem.sha; loaded = true; render();
+      if(token && !sameCards(base, state)){ dirty = true; pushNow(); }
+      else if(!sameCards(base, state)) save();
+      return;
+    }
+    const wasLoaded = loaded;
+    const local = (base && !sameCards(base, state)) ? state : null;
+    state = local ? mergeCards(base, local, rem.data) : rem.data;
+    base = rem.data; remoteSha = rem.sha; loaded = true;
+    if(!local) clearPending();
+    render();
+    if(wasLoaded) toast('Quadro atualizado com as mudanças de outra pessoa');
+    if(!token) setSync('Somente leitura · atualizado às ' + hhmm(), 'busy');
+    else setSync('Sincronizado às ' + hhmm(), 'ok');
+  }catch(err){
+    if(first){
+      try{ const d = await fetchStatic(); if(!loaded){ state = d; render(); } }catch(e){}
+      setSync('Sem acesso ao GitHub agora; mostrando a última cópia publicada', 'warn');
+    }
+  }
+}
+
+/* ---------- Conexão com o GitHub (token pessoal, guardado só neste navegador) ---------- */
+const ghBg = document.getElementById('ghBg');
+const ghBtn = document.getElementById('ghBtn');
+function renderGhBtn(){
+  ghBtn.textContent = token ? (ghLogin ? '@' + ghLogin : 'Conectado') : 'Conectar para editar';
+  ghBtn.classList.toggle('primary', !token);
+  ghBtn.title = token ? 'Conectado ao GitHub. Clique para desconectar.' : 'Conectar sua conta do GitHub para salvar mudanças para todos';
+  const t = document.querySelector('[data-act="connect"]');
+  if(t) t.textContent = token ? 'Desconectar do GitHub' : 'Conectar ao GitHub';
+}
+async function whoAmI(){
+  if(!token) return;
+  try{
+    const r = await ghFetch('https://api.github.com/user');
+    if(r.status === 401){ disconnect(true); showBanner('O token do GitHub deste navegador não vale mais. Conecte de novo para editar.'); return; }
+    if(r.ok){ ghLogin = (await r.json()).login; renderGhBtn(); }
+  }catch(e){}
+}
+function disconnect(silent){
+  token = ''; ghLogin = ''; store.removeItem(TOKEN_KEY); renderGhBtn();
+  setSync('Somente leitura', 'busy');
+  if(!silent) toast('Desconectado do GitHub neste navegador');
+}
+function openGh(){
+  document.getElementById('ghToken').value = '';
+  document.getElementById('ghMsg').textContent = '';
+  ghBg.classList.add('open');
+  setTimeout(() => document.getElementById('ghToken').focus(), 30);
+}
+ghBtn.onclick = () => {
+  if(!token) return openGh();
+  if(!armed(ghBtn, 'Clique de novo para desconectar')) return;
+  disarm(ghBtn); disconnect();
+};
+document.getElementById('ghCancel').onclick = () => ghBg.classList.remove('open');
+ghBg.addEventListener('mousedown', e => { if(e.target === ghBg) ghBg.classList.remove('open'); });
+document.getElementById('ghForm').onsubmit = async e => {
+  e.preventDefault();
+  const msg = document.getElementById('ghMsg');
+  const t = document.getElementById('ghToken').value.trim();
+  if(!t){ msg.textContent = 'Cole o token.'; return; }
+  msg.textContent = 'Conferindo…';
+  try{
+    const h = {'Accept':'application/vnd.github+json', 'Authorization':'Bearer ' + t};
+    const u = await fetch('https://api.github.com/user', {headers:h, cache:'no-store'});
+    if(!u.ok){ msg.textContent = 'O GitHub recusou esse token. Confira se copiou inteiro e se não expirou.'; return; }
+    const login = (await u.json()).login;
+    const rp = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, {headers:h, cache:'no-store'});
+    const perm = rp.ok ? ((await rp.json()).permissions || {}) : {};
+    if(!perm.push){
+      msg.textContent = `Token válido (@${login}), mas sem permissão de escrita em ${GH.owner}/${GH.repo}. Peça ao dono para te adicionar como colaborador, aceite o convite no e-mail ou em github.com/notifications e conecte de novo.`;
+      return;
+    }
+    token = t; ghLogin = login; store.setItem(TOKEN_KEY, t);
+    ghBg.classList.remove('open'); renderGhBtn(); hideBanner();
+    toast('Conectado como @' + login);
+    setSync('Conectado', 'ok');
+    if(loaded && base && !sameCards(base, state)){ dirty = true; pushNow(); }
+  }catch(err){ msg.textContent = 'Não foi possível falar com o GitHub agora. Tente de novo.'; }
+};
+
+// Ao sair ou trocar de aba, envia na hora o que estiver esperando.
+addEventListener('pagehide', () => { if(saveTimer && token) pushNow(); });
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden'){ if(saveTimer && token) pushNow(); }
+  else refresh(false);
+});
+setInterval(() => { if(document.visibilityState === 'visible') refresh(false); }, 20000);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fr = id => FRENTES.find(f => f.id === id);
+const st = id => STATUS.find(s => s.id === id);
+
+function renderUpdated(){
+  const d = new Date(state.updated);
+  document.getElementById('updated').textContent = isNaN(d) ? '' :
+    'atualizado em ' + d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+
+function renderSummary(){
+  const el = document.getElementById('summary');
+  el.innerHTML = FRENTES.map(f => {
+    const cards = state.cards.filter(c => c.frente === f.id);
+    const total = cards.length || 1;
+    const count = s => cards.filter(c => c.status === s).length;
+    const done = count('entregue');
+    const stack = STATUS.map(s => {
+      const n = count(s.id); return n ? `<span title="${s.name}: ${n}" style="width:${n/total*100}%;background:${s.c}"></span>` : '';
+    }).join('');
+    const legend = STATUS.map(s => count(s.id) ? `<span><b>${count(s.id)}</b> ${s.name.toLowerCase()}</span>` : '').join('');
+    return `<div class="sum ${hiddenFrentes.has(f.id)?'off':''}" data-f="${f.id}" title="Clique para mostrar ou ocultar esta frente">
+      <div class="sum-head"><span class="dot" style="background:${f.c}"></span>${f.name}
+        <span class="sum-pct">${done}/${cards.length} concluídos · ${Math.round(done/total*100)}%</span></div>
+      <div class="stack">${stack}</div>
+      <div class="legend">${legend || '<span>sem cartões</span>'}</div>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.sum').forEach(s => s.onclick = () => {
+    const id = s.dataset.f;
+    hiddenFrentes.has(id) ? hiddenFrentes.delete(id) : hiddenFrentes.add(id);
+    store.setItem(KEY+':hidden', JSON.stringify([...hiddenFrentes]));
+    render();
+  });
+}
+
+function matches(c){
+  if(!query) return true;
+  const q = query.toLowerCase();
+  return [c.code,c.title,c.note,c.tag,...(c.checklist||[]).map(i => i.text)].some(v => String(v||'').toLowerCase().includes(q));
+}
+
+function cardHTML(c){
+  const f = fr(c.frente);
+  return `<div class="card st-${c.status}" draggable="true" data-id="${c.id}" style="--c:${f.c};--cs:${f.cs}">
+    <div class="row">
+      ${c.code ? `<span class="code">${esc(c.code)}</span>` : ''}
+      ${c.tag ? `<span class="tag">${esc(c.tag)}</span>` : ''}
+      ${c.status==='travado' ? `<span class="flag travado">Travado</span>` : ''}
+    </div>
+    <div class="title">${esc(c.title)}</div>
+    ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}
+    ${checklistHTML(c)}
+  </div>`;
+}
+
+function render(){
+  renderSummary();
+  renderUpdated();
+  const visible = FRENTES.filter(f => !hiddenFrentes.has(f.id));
+
+
+  document.getElementById('lanes').innerHTML = visible.map(f => {
+    const all = state.cards.filter(c => c.frente === f.id);
+    return `<section class="lane ${collapsed.has(f.id)?'collapsed':''}" data-f="${f.id}">
+      <div class="lane-head">
+        <span class="bar" style="background:${f.c}"></span>
+        <h2>${f.name}</h2>
+        <span class="meta">${all.length} atividades</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="lane-body">
+        ${STATUS.map(s => `<div class="cell" data-f="${f.id}" data-s="${s.id}">
+          <div class="col-title" style="--sc:${s.c}"><i style="background:${s.c}"></i>${s.name}<span class="n">${all.filter(c => c.status === s.id && matches(c)).length}</span></div>
+          ${all.filter(c => c.status === s.id && matches(c)).map(cardHTML).join('')}
+          <button class="add" data-f="${f.id}" data-s="${s.id}">+ adicionar</button>
+        </div>`).join('')}
+      </div>
+    </section>`;
+  }).join('') || '<p class="hint">Todas as frentes estão ocultas. Clique em uma frente no topo para mostrá-la.</p>';
+
+  bind();
+}
+
+function bind(){
+  document.querySelectorAll('.lane-head').forEach(h => h.onclick = () => {
+    const id = h.parentElement.dataset.f;
+    collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id);
+    h.parentElement.classList.toggle('collapsed');
+  });
+  document.querySelectorAll('.card').forEach(el => {
+    el.onclick = e => { if(e.target.closest('.cl-badge, .card-cl')) return; openForm(el.dataset.id); };
+    el.ondragstart = e => { dragId = el.dataset.id; el.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain', dragId); };
+    el.ondragend = () => { el.classList.remove('dragging'); dragId = null; document.querySelectorAll('.cell.over').forEach(c=>c.classList.remove('over')); };
+  });
+  document.querySelectorAll('.cell').forEach(cell => {
+    cell.ondragover = e => { if(!dragId) return; e.preventDefault(); cell.classList.add('over'); };
+    cell.ondragleave = e => { if(!cell.contains(e.relatedTarget)) cell.classList.remove('over'); };
+    cell.ondrop = e => {
+      e.preventDefault(); cell.classList.remove('over');
+      if(!dragId) return;
+      moveCard(dragId, cell.dataset.f, cell.dataset.s, beforeCardId(cell, e.clientY));
+    };
+  });
+  document.querySelectorAll('.add').forEach(b => b.onclick = e => { e.stopPropagation(); openForm(null, b.dataset.f, b.dataset.s); });
+  document.querySelectorAll('.cl-badge').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const id = b.dataset.cl; openCl.has(id) ? openCl.delete(id) : openCl.add(id); render();
+  });
+  document.querySelectorAll('.card-cl input[type=checkbox]').forEach(cb => cb.onchange = () => {
+    const c = state.cards.find(x => x.id === cb.dataset.card); if(!c) return;
+    const item = (c.checklist||[]).find(i => i.id === cb.dataset.item); if(!item) return;
+    item.done = cb.checked; save(); render();
+  });
+
+}
+
+function beforeCardId(cell, y){
+  const cards = [...cell.querySelectorAll('.card:not(.dragging)')];
+  const next = cards.find(c => { const r = c.getBoundingClientRect(); return y < r.top + r.height/2; });
+  return next ? next.dataset.id : null;
+}
+
+function moveCard(id, frente, status, beforeId){
+  const i = state.cards.findIndex(c => c.id === id);
+  if(i < 0) return;
+  const [card] = state.cards.splice(i, 1);
+  const prevStatus = card.status;
+  card.frente = frente; card.status = status;
+  let idx;
+  if(beforeId){ idx = state.cards.findIndex(c => c.id === beforeId); }
+  else {
+    // depois do último cartão da mesma célula
+    let last = -1; state.cards.forEach((c,k) => { if(c.frente===frente && c.status===status) last = k; });
+    idx = last + 1 || state.cards.length;
+  }
+  state.cards.splice(idx < 0 ? state.cards.length : idx, 0, card);
+  save(); render();
+  if(prevStatus !== status) toast(`“${card.code || card.title}” → ${st(status).name}`);
+}
+
+/* ---------- Checklist ---------- */
+let openCl = new Set();      // cartões com o checklist aberto no quadro (só nesta visita)
+let draftCl = [];            // checklist em edição na janela; vai para o cartão ao salvar
+const clList = document.getElementById('clList');
+const clNew = document.getElementById('clNew');
+const newItemId = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>';
+const ICON_CHEV = '<svg class="chev-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+
+function checklistHTML(c){
+  const items = c.checklist || [];
+  if(!items.length) return '';
+  const done = items.filter(i => i.done).length, open = openCl.has(c.id);
+  const badge = `<button type="button" class="cl-badge ${done === items.length ? 'done' : ''} ${open ? 'open' : ''}" data-cl="${c.id}" title="${open ? 'Esconder' : 'Mostrar'} checklist">${ICON_CHECK}${done}/${items.length}${ICON_CHEV}</button>`;
+  if(!open) return badge;
+  return badge + `<ul class="card-cl">${items.map(i => `<li class="${i.done ? 'ok' : ''}"><label><input type="checkbox" data-card="${c.id}" data-item="${esc(i.id)}" ${i.done ? 'checked' : ''}><span>${esc(i.text)}</span></label></li>`).join('')}</ul>`;
+}
+
+function renderClForm(){
+  const done = draftCl.filter(i => i.done).length;
+  document.getElementById('clCount').textContent = draftCl.length ? ` · ${done}/${draftCl.length}` : '';
+  clList.innerHTML = draftCl.map((i, k) => `<li class="${i.done ? 'ok' : ''}">
+    <input type="checkbox" data-k="${k}" ${i.done ? 'checked' : ''} aria-label="Concluir item">
+    <input type="text" data-k="${k}" value="${esc(i.text)}" aria-label="Texto do item">
+    <button type="button" class="cl-del" data-k="${k}" title="Remover item" aria-label="Remover item">×</button>
+  </li>`).join('');
+}
+function addClItem(){
+  const text = clNew.value.trim(); if(!text) return;
+  draftCl.push({id:newItemId(), text, done:false}); clNew.value = ''; renderClForm(); clNew.focus();
+}
+document.getElementById('clAddBtn').onclick = addClItem;
+clNew.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); addClItem(); } };
+clList.addEventListener('change', e => {
+  const k = +e.target.dataset.k; if(e.target.type !== 'checkbox' || !draftCl[k]) return;
+  draftCl[k].done = e.target.checked; renderClForm();
+});
+clList.addEventListener('input', e => { const k = +e.target.dataset.k; if(e.target.type === 'text' && draftCl[k]) draftCl[k].text = e.target.value; });
+clList.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.type === 'text'){ e.preventDefault(); clNew.focus(); } });
+clList.addEventListener('click', e => {
+  const b = e.target.closest('.cl-del'); if(!b) return;
+  draftCl.splice(+b.dataset.k, 1); renderClForm();
+});
+/* ---------- Formulário ---------- */
+const form = document.getElementById('form');
+const modalBg = document.getElementById('modalBg');
+document.getElementById('selFrente').innerHTML = FRENTES.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+document.getElementById('selStatus').innerHTML = STATUS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+
+function openForm(id, frente='split', status='fila'){
+  editingId = id;
+  const c = id ? state.cards.find(x => x.id === id) : {code:'',tag:'',title:'',note:'',frente,status,checklist:[]};
+  draftCl = (c.checklist || []).map(i => ({...i})); clNew.value = ''; renderClForm();
+  document.getElementById('formTitle').textContent = id ? 'Editar cartão' : 'Novo cartão';
+  document.getElementById('delBtn').classList.toggle('hidden', !id); disarm(document.getElementById('delBtn'));
+  for(const k of ['code','tag','title','note','frente','status']) form[k].value = c[k] ?? '';
+  modalBg.classList.add('open');
+  setTimeout(() => form.title.focus(), 30);
+}
+function closeForm(){ modalBg.classList.remove('open'); editingId = null; }
+
+form.onsubmit = e => {
+  e.preventDefault();
+  const data = {code:form.code.value.trim(), tag:form.tag.value.trim(), title:form.title.value.trim(), note:form.note.value.trim(),
+                frente:form.frente.value, status:form.status.value};
+  if(!data.title) return;
+  if(clNew.value.trim()) addClItem();
+  data.checklist = draftCl.map(i => ({...i, text:i.text.trim()})).filter(i => i.text);
+  if(editingId){
+    Object.assign(state.cards.find(c => c.id === editingId), data);
+  } else {
+    state.cards.push({id:'c'+Date.now().toString(36), ...data});
+  }
+  save(); closeForm(); render(); toast('Cartão salvo');
+};
+document.getElementById('cancelBtn').onclick = closeForm;
+
+// Confirmação em dois cliques (pop-ups nativos são bloqueados na página publicada)
+function armed(btn, label){
+  if(btn.dataset.armed){ return true; }
+  btn.dataset.orig = btn.textContent; btn.dataset.armed = '1'; btn.textContent = label;
+  setTimeout(() => disarm(btn), 4000);
+  return false;
+}
+function disarm(btn){ if(btn.dataset.armed){ btn.textContent = btn.dataset.orig; delete btn.dataset.armed; } }
+
+const delBtn = document.getElementById('delBtn');
+delBtn.onclick = () => {
+  if(!armed(delBtn, 'Clique de novo para excluir')) return;
+  disarm(delBtn);
+  state.cards = state.cards.filter(x => x.id !== editingId);
+  save(); closeForm(); render(); toast('Cartão excluído');
+};
+modalBg.onclick = e => { if(e.target === modalBg) closeForm(); };
+document.addEventListener('keydown', e => { if(e.key === 'Escape') { closeForm(); menu.classList.remove('open'); } });
+
+/* ---------- Cabeçalho ---------- */
+document.getElementById('newCard').onclick = () => openForm(null);
+document.getElementById('search').oninput = e => { query = e.target.value.trim(); render(); };
+
+const menu = document.getElementById('menu');
+document.getElementById('menuBtn').onclick = e => { e.stopPropagation(); menu.classList.toggle('open'); };
+document.addEventListener('click', () => { menu.classList.remove('open'); menu.querySelectorAll('[data-armed]').forEach(disarm); });
+menu.querySelector('.menu-list').onclick = e => {
+  const btn = e.target.closest('button'); const act = btn && btn.dataset.act; if(!act) return;
+  menu.classList.remove('open');
+  if(act === 'connect'){ if(token) disconnect(); else openGh(); }
+  if(act === 'history') window.open(`https://github.com/${GH.owner}/${GH.repo}/commits/${GH.branch}/${GH.path}`, '_blank', 'noopener');
+  if(act === 'export') download(`Kanban-Frentes_${today()}.json`, JSON.stringify(state, null, 2), 'application/json');
+  if(act === 'import') document.getElementById('fileIn').click();
+};
+document.getElementById('fileIn').onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const data = JSON.parse(await f.text());
+    if(!Array.isArray(data.cards)) throw 0;
+    state = data; save(); render(); toast('Dados importados');
+  }catch(err){ toast('Arquivo JSON inválido'); }
+  e.target.value = '';
+};
+
+function today(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+async function download(name, text, type){
+  if(downloadsApi){
+    try{ await downloadsApi.save({filename:name, data:new Blob([text], {type})}); toast('Arquivo gerado'); }
+    catch(err){ toast('Download cancelado ou bloqueado'); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Arquivo gerado');
+}
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+render();
+renderGhBtn();
+if(token){ setSync('Conectando…', 'busy'); whoAmI(); } else setSync('Carregando…', 'busy');
+refresh(true);
+</script>
+</body>
+</html>
