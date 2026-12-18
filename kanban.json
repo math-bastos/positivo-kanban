@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:34:11.028Z",
+ "updated": "2026-12-18T19:42:53.230Z",
  "cards": [
   {
    "id": "t1",
@@ -364,12 +364,12 @@
     {
      "id": "m20",
      "text": "pgBackRest ou serviço gerenciado — backup do banco",
-     "done": false
+     "done": true
     },
     {
      "id": "m21",
      "text": "ZAP (API scan com ataque ativo) e Nuclei — pentest mínimo automatizado, em ambiente local com dados falsos",
-     "done": false
+     "done": true
     }
    ]
   },
