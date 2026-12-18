@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:01:16.325Z",
+ "updated": "2026-12-18T16:12:18.666Z",
  "cards": [
   {
    "id": "t1",
@@ -274,22 +274,22 @@
     {
      "id": "m02",
      "text": "Gitleaks (ou o da infra do cliente) — segredos no código",
-     "done": false
+     "done": true
     },
     {
      "id": "m03",
      "text": "Semgrep — falhas no código (SAST)",
-     "done": false
+     "done": true
     },
     {
      "id": "m04",
      "text": "OSV-Scanner e lockfile do NuGet — dependências vulneráveis (SCA)",
-     "done": false
+     "done": true
     },
     {
      "id": "m05",
      "text": "xUnit e Testcontainers no pipeline — testes do backend",
-     "done": false
+     "done": true
     },
     {
      "id": "m06",
@@ -299,67 +299,67 @@
     {
      "id": "m07",
      "text": "dotnet format e CA1502 — qualidade do código (backend)",
-     "done": false
+     "done": true
     },
     {
      "id": "m08",
      "text": "SonarQube Community — evolução da qualidade",
-     "done": false
+     "done": true
     },
     {
      "id": "m09",
      "text": "coverlet, ReportGenerator e diff-cover — cobertura de testes (backend)",
-     "done": false
+     "done": true
     },
     {
      "id": "m10",
      "text": "ESLint no pipeline — lint (frontend)",
-     "done": false
+     "done": true
     },
     {
      "id": "m11",
      "text": "tsc --noEmit no pipeline — checagem de tipos (frontend)",
-     "done": false
+     "done": true
     },
     {
      "id": "m12",
      "text": "Vitest — testes e cobertura (frontend)",
-     "done": false
+     "done": true
     },
     {
      "id": "m13",
      "text": "Playwright — ponta a ponta (frontend)",
-     "done": false
+     "done": true
     },
     {
      "id": "m14",
      "text": "Aspire Dashboard — logs e traces",
-     "done": false
+     "done": true
     },
     {
      "id": "m15",
      "text": "Uptime Kuma — saúde da aplicação",
-     "done": false
+     "done": true
     },
     {
      "id": "m16",
      "text": "CycloneDX — inventário de pacotes (SBOM)",
-     "done": false
+     "done": true
     },
     {
      "id": "m17",
      "text": "Dependency-Track — acompanhar pacotes entregues (opcional)",
-     "done": false
+     "done": true
     },
     {
      "id": "m18",
      "text": "Trivy — imagem de contêiner",
-     "done": false
+     "done": true
     },
     {
      "id": "m19",
      "text": "ZAP — aplicação rodando (DAST)",
-     "done": false
+     "done": true
     },
     {
      "id": "m20",
