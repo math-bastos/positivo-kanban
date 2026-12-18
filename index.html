@@ -13,14 +13,20 @@
      Tema claro por padrão; html[data-mode=dark] troca as variáveis. */
   :root{
     color-scheme:light;
-    --navy:#0a2145; --coral:#e85757; --coral-2:#ff5a5a; --teal:#358493;
+    --navy:#0a2145; --coral:#e85757; --teal:#358493;
+    /* Papéis: primário = ação principal (coral da marca escurecido p/ contraste AA com texto branco);
+       perigo = só ações destrutivas; foco = anel de teclado. Vermelho nunca significa outra coisa. */
+    --primary:#c8423f; --primary-hover:#a93330; --on-primary:#ffffff;
+    --danger:#b42318; --danger-soft:#fdecea; --danger-solid:#b42318;
+    --focus:#1f6f7c; --line-strong:#c3cad7;
     --bg:#f5f6f9; --panel:#ffffff; --panel-2:#f6f7fa; --ink:#1d2433; --muted:#5f6b7e; --line:#e6e8ef;
     --field:#fafbfc; --chip:#e8ebf1; --hover:#f1f3f7; --over:#e4f1f4; --overline:#91b9c0;
     --band:#0a2145; --band-ink:#ffffff; --band-muted:rgba(255,255,255,.68); --band-line:rgba(255,255,255,.16);
+    /* Frentes: cores que não colidem com os status (o vermelho fica só para Travado/erro) */
     --tax:#14305c; --tax-soft:#e6ebf4;
-    --split:#358493; --split-soft:#e4f1f4;
-    --sap:#e85757; --sap-soft:#fdeeee;
-    --fila:#8a93a6; --andamento:#3a7bd5; --testes:#7b5cc4; --travado:#c62828; --entregue:#2f8f6b;
+    --split:#2b6f7b; --split-soft:#e2f0f3;
+    --sap:#8f5a08; --sap-soft:#fbf0dc;
+    --fila:#7a8499; --andamento:#2f6fca; --testes:#6e4fbf; --travado:#c62828; --entregue:#23745a; --on-entregue:#ffffff;
     --travado-bg:#fff7f7; --travado-soft:#fdeaea;
     --shadow:0 1px 2px rgba(10,33,69,.05); --shadow-hi:0 6px 18px rgba(10,33,69,.12);
     --radius:12px;
@@ -28,12 +34,15 @@
   :root[data-mode=dark]{
     color-scheme:dark;
     --bg:#0a1222; --panel:#111b2e; --panel-2:#0d1627; --ink:#e6ebf4; --muted:#9aa6ba; --line:#22304a;
+    --primary:#c8423f; --primary-hover:#d6524e; --on-primary:#ffffff;
+    --danger:#ff8a80; --danger-soft:#3a1d24; --danger-solid:#c0392b;
+    --focus:#8fd3df; --line-strong:#3a4a66;
     --field:#0d1627; --chip:#1e2b44; --hover:#1a263d; --over:#12323a; --overline:#358493;
     --band:#07101f; --band-line:rgba(255,255,255,.10);
     --tax:#86a8e6; --tax-soft:#1a2a4a;
     --split:#62b6c5; --split-soft:#11313a;
-    --sap:#ff7b7b; --sap-soft:#3a1d24;
-    --fila:#7d889c; --andamento:#5b9bf0; --testes:#a28be8; --travado:#ff6b6b; --entregue:#4cc495;
+    --sap:#e8b04a; --sap-soft:#33270f;
+    --fila:#7d889c; --andamento:#5b9bf0; --testes:#a28be8; --travado:#ff6b6b; --entregue:#4cc495; --on-entregue:#06281c;
     --travado-bg:#24151a; --travado-soft:#3a1d24;
     --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-hi:0 6px 18px rgba(0,0,0,.45);
   }
@@ -58,21 +67,35 @@
   .spacer{flex:1}
   .search{border:1px solid var(--band-line);border-radius:8px;padding:8px 10px;min-width:220px;background:rgba(255,255,255,.08);color:#fff;-webkit-text-fill-color:#fff}
   .search::placeholder{color:rgba(255,255,255,.6);-webkit-text-fill-color:rgba(255,255,255,.6)}
-  .search:focus{outline:2px solid var(--teal);background:rgba(255,255,255,.12)}
-  .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;color:var(--ink)}
-  .btn:hover{background:var(--hover)}
-  .btn.primary{background:var(--coral);color:#fff;border-color:var(--coral);font-weight:600}
-  .btn.primary:hover{background:var(--coral-2)}
-  .btn.danger{color:var(--travado);border-color:var(--travado-soft)}
-  .top .btn:not(.primary){background:transparent;color:var(--band-ink);border-color:var(--band-line)}
-  .top .btn:not(.primary):hover{background:rgba(255,255,255,.1)}
-  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0}
+  .search{border-color:rgba(255,255,255,.34);min-height:40px}
+  .search:focus{outline:2px solid #8fd3df;outline-offset:1px;background:rgba(255,255,255,.12)}
+  /* Botões: primário (1 por área) > secundário (contorno) > terciário (só texto). Perigo é texto vermelho,
+     longe do primário, e pede um segundo clique. Alvo mínimo de 40px. */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;
+       border:1px solid var(--line-strong);background:var(--panel);border-radius:8px;color:var(--ink);
+       font-weight:600;line-height:1.1;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+  .btn:hover{background:var(--hover);border-color:var(--muted)}
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+  .btn.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+  .btn.danger{background:transparent;border-color:transparent;color:var(--danger);padding:0 10px}
+  .btn.danger:hover{background:var(--danger-soft)}
+  .btn.danger[data-armed]{background:var(--danger-solid);border-color:var(--danger-solid);color:#fff}
+  .top .btn:not(.primary){background:transparent;color:var(--band-ink);border-color:rgba(255,255,255,.34)}
+  .top .btn:not(.primary):hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
+  .top .btn.quiet{border-color:transparent;font-weight:500;color:var(--band-muted)}
+  .icon-btn{width:40px;padding:0}
+  /* Foco visível só para teclado */
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .top :focus-visible{outline-color:#8fd3df}
+  .card:focus-visible{outline-offset:1px}
   .icon-btn svg{width:18px;height:18px}
   .icon-btn .sun{display:none} :root[data-mode=dark] .icon-btn .sun{display:block} :root[data-mode=dark] .icon-btn .moon{display:none}
   .menu{position:relative}
   .menu-list{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-hi);padding:6px;min-width:240px;z-index:30}
   .menu.open .menu-list{display:block}
-  .menu-list button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;color:var(--ink)}
+  .menu-list button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:6px;color:var(--ink);min-height:40px}
   .menu-list button:hover{background:var(--hover)}
 
   .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px 24px}
@@ -105,31 +128,30 @@
   .lane-body{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:12px}
   .cell{background:var(--panel-2);border-radius:10px;padding:8px;min-height:90px;display:flex;flex-direction:column;gap:8px;transition:background .12s, box-shadow .12s}
   .cell.over{background:var(--over);box-shadow:inset 0 0 0 2px var(--overline)}
-  .add{border:1px dashed var(--line);background:transparent;border-radius:8px;padding:6px;color:var(--muted);font-size:12px;opacity:0;transition:opacity .12s}
-  .cell:hover .add{opacity:1}
-  .add:hover{background:var(--panel);color:var(--ink)}
+  .add{border:1px dashed var(--line-strong);background:transparent;border-radius:8px;min-height:34px;padding:6px;color:var(--muted);font-size:12px;font-weight:600}
+  .add:hover{background:var(--panel);color:var(--ink);border-style:solid}
 
   /* ---------- Cartões ---------- */
   .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:9px;padding:9px 10px 10px;cursor:grab;box-shadow:var(--shadow);transition:box-shadow .12s, transform .12s}
   .card:hover{box-shadow:var(--shadow-hi);transform:translateY(-1px)}
   .card.dragging{opacity:.4}
   .card .row{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
-  .code{font-size:11px;font-weight:700;color:var(--c);background:var(--cs);padding:1px 6px;border-radius:5px;font-variant-numeric:tabular-nums}
-  .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:5px}
+  .code{font-size:12px;font-weight:700;color:var(--c);background:var(--cs);padding:1px 6px;border-radius:5px;font-variant-numeric:tabular-nums}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:5px}
   .card .title{font-weight:600;line-height:1.3}
   .card .note{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.35}
   .card.st-travado{background:var(--travado-bg)}
-  .flag{font-size:11px;font-weight:600;padding:0 6px;border-radius:5px}
+  .flag{font-size:12px;font-weight:600;padding:0 6px;border-radius:5px}
   .flag.travado{color:var(--travado);background:var(--travado-soft)}
   /* Checklist no cartão */
-  .cl-badge{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:600;color:var(--muted);background:var(--chip);border:0;border-radius:5px;padding:2px 7px;font-variant-numeric:tabular-nums}
+  .cl-badge{display:inline-flex;align-items:center;gap:4px;margin-top:8px;min-height:26px;font-size:12px;font-weight:600;color:var(--muted);background:var(--chip);border:0;border-radius:5px;padding:2px 7px;font-variant-numeric:tabular-nums}
   .cl-badge:hover{color:var(--ink)}
-  .cl-badge.done{color:#fff;background:var(--entregue)}
+  .cl-badge.done{color:var(--on-entregue);background:var(--entregue)}
   .cl-badge svg{width:12px;height:12px}
   .cl-badge .chev-s{transition:transform .15s} .cl-badge.open .chev-s{transform:rotate(180deg)}
   .card-cl{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px}
   .card-cl label{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.35;cursor:pointer}
-  .card-cl input{margin:1px 0 0;width:14px;height:14px;accent-color:var(--teal);flex:none;cursor:pointer}
+  .card-cl input{margin:1px 0 0;width:16px;height:16px;accent-color:var(--teal);flex:none;cursor:pointer}
   .card-cl .ok span{text-decoration:line-through;color:var(--muted)}
   /* Checklist na janela de edição */
   .cl-count{font-weight:500;margin-left:4px}
@@ -138,8 +160,8 @@
   .cl-list input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;border:0;margin:0;accent-color:var(--teal);flex:none;cursor:pointer}
   .cl-list input[type=text]{flex:1;min-width:0;min-height:34px;padding:6px 9px;border-radius:7px}
   .cl-list li.ok input[type=text]{text-decoration:line-through;color:var(--muted);-webkit-text-fill-color:var(--muted)}
-  .cl-del{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:4px 7px;border-radius:6px}
-  .cl-del:hover{color:var(--travado);background:var(--travado-soft)}
+  .cl-del{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;width:32px;height:32px;border-radius:6px;flex:none}
+  .cl-del:hover{color:var(--danger);background:var(--danger-soft)}
   .cl-add{display:flex;gap:8px;margin-top:6px}
   .cl-add input{flex:1;min-width:0;border-style:dashed !important}
 
@@ -160,16 +182,20 @@
   .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .field input:not([type=checkbox]),.field select{width:100%;min-width:0}
   .actions{display:flex;gap:8px;margin-top:6px}
+  .danger-zone{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+  .danger-zone small{color:var(--muted);font-size:12px}
+  .lane-head:focus-visible,.sum:focus-visible{outline-offset:-2px}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important} .card:hover{transform:none}}
 
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:9px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:60;border-left:3px solid var(--coral)}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:60;border-left:3px solid var(--teal)}
   .toast.show{opacity:1;transform:translateX(-50%)}
   .hint{color:var(--muted);font-size:12px;margin-top:8px}
   .sync{font-size:12px;margin-left:6px}
   .sync.ok{color:#7fd3b0} .sync.warn{color:#ffb4b4} .sync.busy{color:var(--band-muted)}
   .ro-banner.info{background:var(--over);color:var(--ink)}
   .gh-help{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 10px} .gh-help li{margin:3px 0} .gh-help a{color:var(--teal);font-weight:600}
-  .gh-msg{font-size:13px;color:var(--travado);min-height:18px;margin:4px 0 8px}
-  .ro-banner{background:var(--travado-soft);color:var(--travado);border-bottom:1px solid var(--line);padding:9px 24px;font-size:13px;font-weight:600}
+  .gh-msg{font-size:13px;color:var(--danger);min-height:18px;margin:4px 0 8px}
+  .ro-banner{background:var(--danger-soft);color:var(--danger);border-bottom:1px solid var(--line);padding:9px 24px;font-size:13px;font-weight:600}
   .foot{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--muted);font-size:12px}
 
   @media print{
@@ -186,16 +212,16 @@
     <span class="divider"></span>
     <div class="ttl"><h1>Positivo</h1><div class="sub">Projeto Splithub · <span id="updated"></span><span class="sync" id="sync"></span></div></div>
     <div class="spacer"></div>
-    <input class="search" id="search" placeholder="Buscar cartão…" autocomplete="off">
+    <input class="search" id="search" type="search" placeholder="Buscar cartão…" aria-label="Buscar cartão" autocomplete="off">
     <button class="btn icon-btn" id="themeBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
-    <button class="btn" id="ghBtn">Conectar para editar</button>
-    <button class="btn primary" id="newCard">+ Novo cartão</button>
+    <button class="btn" id="ghBtn" type="button">Conectar para editar</button>
+    <button class="btn primary" id="newCard" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo cartão</button>
     <div class="menu" id="menu">
-      <button class="btn" id="menuBtn">Mais ▾</button>
-      <div class="menu-list">
+      <button class="btn" id="menuBtn" type="button" aria-haspopup="menu" aria-expanded="false">Mais<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="menu-list" role="menu">
         <button data-act="connect">Conectar ao GitHub</button>
         <button data-act="history">Histórico de mudanças (GitHub)</button>
         <button data-act="export">Exportar dados (JSON)</button>
@@ -219,25 +245,25 @@
   <form class="modal" id="form" autocomplete="off">
     <div class="actions actions-top">
       <h3 id="formTitle">Editar cartão</h3>
-      <button type="button" class="btn danger" id="delBtn">Excluir</button>
       <button type="button" class="btn" id="cancelBtn">Cancelar</button>
       <button type="submit" class="btn primary">Salvar</button>
     </div>
     <div class="grid2">
-      <div class="field"><label>Frente</label><select name="frente" id="selFrente"></select></div>
-      <div class="field"><label>Status</label><select name="status" id="selStatus"></select></div>
+      <div class="field"><label for="selFrente">Frente</label><select name="frente" id="selFrente"></select></div>
+      <div class="field"><label for="selStatus">Status</label><select name="status" id="selStatus"></select></div>
     </div>
     <div class="grid2">
-      <div class="field"><label>Código</label><input name="code" placeholder="ex.: LV-05"></div>
-      <div class="field"><label>Área</label><input name="tag" placeholder="ex.: Backend, Front" list="tags"></div>
+      <div class="field"><label for="f-code">Código</label><input id="f-code" name="code" placeholder="ex.: LV-05"></div>
+      <div class="field"><label for="f-tag">Área</label><input id="f-tag" name="tag" placeholder="ex.: Backend, Front" list="tags"></div>
     </div>
     <datalist id="tags"><option>Backend</option><option>Front</option></datalist>
-    <div class="field"><label>Atividade</label><input name="title" required></div>
-    <div class="field"><label>Observação</label><textarea name="note" placeholder="O que falta, quem depende, próximo passo…"></textarea></div>
+    <div class="field"><label for="f-title">Atividade</label><input id="f-title" name="title" required></div>
+    <div class="field"><label for="f-note">Observação</label><textarea id="f-note" name="note" placeholder="O que falta, quem depende, próximo passo…"></textarea></div>
     <div class="field"><label>Checklist<span class="cl-count" id="clCount"></span></label>
       <ul class="cl-list" id="clList"></ul>
       <div class="cl-add"><input type="text" id="clNew" placeholder="Novo item do checklist (Enter para adicionar)"><button type="button" class="btn" id="clAddBtn">Adicionar</button></div>
     </div>
+    <div class="danger-zone" id="dangerZone"><button type="button" class="btn danger" id="delBtn">Excluir cartão</button><small>Pede confirmação com um segundo clique.</small></div>
   </form>
 </div>
 
@@ -250,7 +276,7 @@
       <li>Escolha a validade, clique em <b>Generate token</b> e copie o token.</li>
       <li>Cole abaixo. Ele fica guardado só neste navegador; cada mudança vira um commit com o seu nome.</li>
     </ol>
-    <div class="field"><label>Token do GitHub</label><input type="password" id="ghToken" placeholder="ghp_…" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="ghToken">Token do GitHub</label><input type="password" id="ghToken" placeholder="ghp_…" autocomplete="off" spellcheck="false"></div>
     <div class="gh-msg" id="ghMsg" role="status"></div>
     <div class="actions"><div class="spacer"></div><button type="button" class="btn" id="ghCancel">Cancelar</button><button type="submit" class="btn primary">Conectar</button></div>
   </form>
@@ -516,6 +542,8 @@ const ghBtn = document.getElementById('ghBtn');
 function renderGhBtn(){
   ghBtn.textContent = token ? (ghLogin ? '@' + ghLogin : 'Conectado') : 'Conectar para editar';
   ghBtn.classList.toggle('primary', !token);
+  ghBtn.classList.toggle('quiet', !!token);
+  document.getElementById('newCard').classList.toggle('primary', !!token);
   ghBtn.title = token ? 'Conectado ao GitHub. Clique para desconectar.' : 'Conectar sua conta do GitHub para salvar mudanças para todos';
   const t = document.querySelector('[data-act="connect"]');
   if(t) t.textContent = token ? 'Desconectar do GitHub' : 'Conectar ao GitHub';
@@ -600,13 +628,14 @@ function renderSummary(){
       const n = count(s.id); return n ? `<span title="${s.name}: ${n}" style="width:${n/total*100}%;background:${s.c}"></span>` : '';
     }).join('');
     const legend = STATUS.map(s => count(s.id) ? `<span><b>${count(s.id)}</b> ${s.name.toLowerCase()}</span>` : '').join('');
-    return `<div class="sum ${hiddenFrentes.has(f.id)?'off':''}" data-f="${f.id}" title="Clique para mostrar ou ocultar esta frente">
+    return `<div class="sum ${hiddenFrentes.has(f.id)?'off':''}" data-f="${f.id}" role="button" tabindex="0" aria-pressed="${!hiddenFrentes.has(f.id)}" title="Clique para mostrar ou ocultar esta frente">
       <div class="sum-head"><span class="dot" style="background:${f.c}"></span>${f.name}
         <span class="sum-pct">${done}/${cards.length} concluídos · ${Math.round(done/total*100)}%</span></div>
       <div class="stack">${stack}</div>
       <div class="legend">${legend || '<span>sem cartões</span>'}</div>
     </div>`;
   }).join('');
+  el.querySelectorAll('.sum').forEach(s => s.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); s.click(); } });
   el.querySelectorAll('.sum').forEach(s => s.onclick = () => {
     const id = s.dataset.f;
     hiddenFrentes.has(id) ? hiddenFrentes.delete(id) : hiddenFrentes.add(id);
@@ -623,7 +652,7 @@ function matches(c){
 
 function cardHTML(c){
   const f = fr(c.frente);
-  return `<div class="card st-${c.status}" draggable="true" data-id="${c.id}" style="--c:${f.c};--cs:${f.cs}">
+  return `<div class="card st-${c.status}" draggable="true" tabindex="0" role="button" aria-label="Editar ${esc(c.code ? c.code + ' · ' : '')}${esc(c.title)}" data-id="${c.id}" style="--c:${f.c};--cs:${f.cs}">
     <div class="row">
       ${c.code ? `<span class="code">${esc(c.code)}</span>` : ''}
       ${c.tag ? `<span class="tag">${esc(c.tag)}</span>` : ''}
@@ -644,7 +673,7 @@ function render(){
   document.getElementById('lanes').innerHTML = visible.map(f => {
     const all = state.cards.filter(c => c.frente === f.id);
     return `<section class="lane ${collapsed.has(f.id)?'collapsed':''}" data-f="${f.id}">
-      <div class="lane-head">
+      <div class="lane-head" role="button" tabindex="0" aria-expanded="${!collapsed.has(f.id)}">
         <span class="bar" style="background:${f.c}"></span>
         <h2>${f.name}</h2>
         <span class="meta">${all.length} atividades</span>
@@ -664,13 +693,18 @@ function render(){
 }
 
 function bind(){
-  document.querySelectorAll('.lane-head').forEach(h => h.onclick = () => {
-    const id = h.parentElement.dataset.f;
-    collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id);
-    h.parentElement.classList.toggle('collapsed');
+  document.querySelectorAll('.lane-head').forEach(h => {
+    h.onclick = () => {
+      const id = h.parentElement.dataset.f;
+      collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id);
+      h.parentElement.classList.toggle('collapsed');
+      h.setAttribute('aria-expanded', String(!collapsed.has(id)));
+    };
+    h.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); h.onclick(); } };
   });
   document.querySelectorAll('.card').forEach(el => {
     el.onclick = e => { if(e.target.closest('.cl-badge, .card-cl')) return; openForm(el.dataset.id); };
+    el.onkeydown = e => { if(e.target === el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openForm(el.dataset.id); } };
     el.ondragstart = e => { dragId = el.dataset.id; el.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain', dragId); };
     el.ondragend = () => { el.classList.remove('dragging'); dragId = null; document.querySelectorAll('.cell.over').forEach(c=>c.classList.remove('over')); };
   });
@@ -774,12 +808,14 @@ function openForm(id, frente='split', status='fila'){
   const c = id ? state.cards.find(x => x.id === id) : {code:'',tag:'',title:'',note:'',frente,status,checklist:[]};
   draftCl = (c.checklist || []).map(i => ({...i})); clNew.value = ''; renderClForm();
   document.getElementById('formTitle').textContent = id ? 'Editar cartão' : 'Novo cartão';
-  document.getElementById('delBtn').classList.toggle('hidden', !id); disarm(document.getElementById('delBtn'));
+  document.getElementById('dangerZone').classList.toggle('hidden', !id); disarm(document.getElementById('delBtn'));
   for(const k of ['code','tag','title','note','frente','status']) form[k].value = c[k] ?? '';
+  lastFocus = document.activeElement;
   modalBg.classList.add('open');
   setTimeout(() => form.title.focus(), 30);
 }
-function closeForm(){ modalBg.classList.remove('open'); editingId = null; }
+let lastFocus = null;
+function closeForm(){ if(!modalBg.classList.contains('open')) return; modalBg.classList.remove('open'); editingId = null; if(lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
 
 form.onsubmit = e => {
   e.preventDefault();
@@ -808,20 +844,21 @@ function disarm(btn){ if(btn.dataset.armed){ btn.textContent = btn.dataset.orig;
 
 const delBtn = document.getElementById('delBtn');
 delBtn.onclick = () => {
-  if(!armed(delBtn, 'Clique de novo para excluir')) return;
+  if(!armed(delBtn, 'Confirmar exclusão')) return;
   disarm(delBtn);
   state.cards = state.cards.filter(x => x.id !== editingId);
   save(); closeForm(); render(); toast('Cartão excluído');
 };
 modalBg.onclick = e => { if(e.target === modalBg) closeForm(); };
-document.addEventListener('keydown', e => { if(e.key === 'Escape') { closeForm(); menu.classList.remove('open'); } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') { closeForm(); ghBg.classList.remove('open'); menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); } });
 
 /* ---------- Cabeçalho ---------- */
 document.getElementById('newCard').onclick = () => openForm(null);
 document.getElementById('search').oninput = e => { query = e.target.value.trim(); render(); };
 
 const menu = document.getElementById('menu');
-document.getElementById('menuBtn').onclick = e => { e.stopPropagation(); menu.classList.toggle('open'); };
+const menuBtn = document.getElementById('menuBtn');
+menuBtn.onclick = e => { e.stopPropagation(); menuBtn.setAttribute('aria-expanded', String(menu.classList.toggle('open'))); };
 document.addEventListener('click', () => { menu.classList.remove('open'); menu.querySelectorAll('[data-armed]').forEach(disarm); });
 menu.querySelector('.menu-list').onclick = e => {
   const btn = e.target.closest('button'); const act = btn && btn.dataset.act; if(!act) return;
