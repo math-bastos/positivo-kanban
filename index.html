@@ -156,10 +156,10 @@
   /* Checklist na janela de edição */
   .cl-count{font-weight:500;margin-left:4px}
   .cl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .cl-list li{display:flex;align-items:center;gap:8px}
-  .cl-list input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;border:0;margin:0;accent-color:var(--teal);flex:none;cursor:pointer}
-  .cl-list input[type=text]{flex:1;min-width:0;min-height:34px;padding:6px 9px;border-radius:7px}
-  .cl-list li.ok input[type=text]{text-decoration:line-through;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+  .cl-list li{display:flex;align-items:flex-start;gap:8px}
+  .cl-list input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;border:0;margin:10px 0 0;accent-color:var(--teal);flex:none;cursor:pointer}
+  .field .cl-list textarea{flex:1;min-width:0;min-height:36px;padding:7px 9px;border-radius:7px;border:1px solid var(--line);resize:none;overflow:hidden;line-height:1.4;field-sizing:content}
+  .field .cl-list li.ok textarea{text-decoration:line-through;color:var(--muted);-webkit-text-fill-color:var(--muted)}
   .cl-del{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;width:32px;height:32px;border-radius:6px;flex:none}
   .cl-del:hover{color:var(--danger);background:var(--danger-soft)}
   .cl-add{display:flex;gap:8px;margin-top:6px}
@@ -178,7 +178,7 @@
   .field label{font-size:12px;color:var(--muted);font-weight:600}
   .field input,.field textarea,.field select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field)}
   .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--teal);outline-offset:-1px}
-  .field textarea{min-height:70px;resize:vertical}
+  .field textarea{min-height:70px;resize:vertical;overflow:hidden}
   .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .field input:not([type=checkbox]),.field select{width:100%;min-width:0}
   .actions{display:flex;gap:8px;margin-top:6px}
@@ -777,10 +777,13 @@ function renderClForm(){
   document.getElementById('clCount').textContent = draftCl.length ? ` · ${done}/${draftCl.length}` : '';
   clList.innerHTML = draftCl.map((i, k) => `<li class="${i.done ? 'ok' : ''}">
     <input type="checkbox" data-k="${k}" ${i.done ? 'checked' : ''} aria-label="Concluir item">
-    <input type="text" data-k="${k}" value="${esc(i.text)}" aria-label="Texto do item">
+    <textarea rows="1" data-k="${k}" aria-label="Texto do item">${esc(i.text)}</textarea>
     <button type="button" class="cl-del" data-k="${k}" title="Remover item" aria-label="Remover item">×</button>
   </li>`).join('');
+  requestAnimationFrame(() => clList.querySelectorAll('textarea').forEach(fitText));
 }
+// O campo do item cresce com o texto, para nada ficar cortado.
+function fitText(el){ el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; }
 function addClItem(){
   const text = clNew.value.trim(); if(!text) return;
   draftCl.push({id:newItemId(), text, done:false}); clNew.value = ''; renderClForm(); clNew.focus();
@@ -791,8 +794,8 @@ clList.addEventListener('change', e => {
   const k = +e.target.dataset.k; if(e.target.type !== 'checkbox' || !draftCl[k]) return;
   draftCl[k].done = e.target.checked; renderClForm();
 });
-clList.addEventListener('input', e => { const k = +e.target.dataset.k; if(e.target.type === 'text' && draftCl[k]) draftCl[k].text = e.target.value; });
-clList.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.type === 'text'){ e.preventDefault(); clNew.focus(); } });
+clList.addEventListener('input', e => { const k = +e.target.dataset.k; if(e.target.tagName === 'TEXTAREA' && draftCl[k]){ draftCl[k].text = e.target.value; fitText(e.target); } });
+clList.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'TEXTAREA'){ e.preventDefault(); clNew.focus(); } });
 clList.addEventListener('click', e => {
   const b = e.target.closest('.cl-del'); if(!b) return;
   draftCl.splice(+b.dataset.k, 1); renderClForm();
@@ -812,6 +815,7 @@ function openForm(id, frente='split', status='fila'){
   for(const k of ['code','tag','title','note','frente','status']) form[k].value = c[k] ?? '';
   lastFocus = document.activeElement;
   modalBg.classList.add('open');
+  requestAnimationFrame(() => fitText(form.note));
   setTimeout(() => form.title.focus(), 30);
 }
 let lastFocus = null;
@@ -832,6 +836,7 @@ form.onsubmit = e => {
   save(); closeForm(); render(); toast('Cartão salvo');
 };
 document.getElementById('cancelBtn').onclick = closeForm;
+form.note.addEventListener('input', () => fitText(form.note));
 
 // Confirmação em dois cliques (pop-ups nativos são bloqueados na página publicada)
 function armed(btn, label){
