@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:15:42.211Z",
+ "updated": "2026-12-21T19:02:13.377Z",
  "cards": [
   {
    "id": "t1",
@@ -198,22 +198,22 @@
     {
      "id": "p10",
      "text": "ESLint no pipeline — lint (frontend)",
-     "done": false
+     "done": true
     },
     {
      "id": "p11",
      "text": "tsc --noEmit no pipeline — checagem de tipos (frontend)",
-     "done": false
+     "done": true
     },
     {
      "id": "p12",
      "text": "Vitest — testes e cobertura (frontend)",
-     "done": false
+     "done": true
     },
     {
      "id": "p13",
      "text": "Playwright — ponta a ponta (frontend)",
-     "done": false
+     "done": true
     },
     {
      "id": "p14",
