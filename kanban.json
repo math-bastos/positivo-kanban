@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:27:38.011Z",
+ "updated": "2026-12-21T19:27:47.666Z",
  "cards": [
   {
    "id": "t1",
@@ -669,16 +669,6 @@
      "done": false
     }
    ]
-  },
-  {
-   "id": "s13",
-   "frente": "split",
-   "status": "fila",
-   "code": "BE-13",
-   "title": "Testes massivos",
-   "note": "Só após fechar o MVP V1",
-   "tag": "Backend",
-   "progress": 0
   },
   {
    "id": "s12",
