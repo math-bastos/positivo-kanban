@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:27:19.107Z",
+ "updated": "2026-12-21T19:27:20.539Z",
  "cards": [
   {
    "id": "t1",
@@ -584,6 +584,37 @@
    ]
   },
   {
+   "id": "io4",
+   "frente": "split",
+   "status": "andamento",
+   "code": "VOL-02",
+   "tag": "Volta",
+   "title": "Volta · Consulta por API (crédito, débito e eventos perdidos)",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. Necessário porque o SplitHub ainda não emite os eventos de apropriação. Os itens 4.1 a 4.4 (guias e DARF) foram para o RAD-01.",
+   "checklist": [
+    {
+     "id": "d05",
+     "text": "4.5 Buscar crédito e débito (GET /v1/credits, /v1/debits) e levar ao ERP: hoje só na conciliação, conferir",
+     "done": false
+    },
+    {
+     "id": "d06",
+     "text": "4.6 Recuperar eventos perdidos (GET /v1/events)",
+     "done": false
+    },
+    {
+     "id": "d07",
+     "text": "Boa prática: null não é zero: null = a fonte não informou",
+     "done": false
+    },
+    {
+     "id": "d08",
+     "text": "Boa prática: varredura com marca de tempo e paginação completa, sem reprocessar o que já foi levado ao ERP",
+     "done": false
+    }
+   ]
+  },
+  {
    "id": "io2",
    "frente": "split",
    "status": "andamento",
@@ -772,37 +803,6 @@
     {
      "id": "c08",
      "text": "Boa prática: IBS e CBS nunca somados: dois créditos, dois débitos, dois eventos",
-     "done": false
-    }
-   ]
-  },
-  {
-   "id": "io4",
-   "frente": "split",
-   "status": "fila",
-   "code": "VOL-02",
-   "tag": "Volta",
-   "title": "Volta · Consulta por API (crédito, débito e eventos perdidos)",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. Necessário porque o SplitHub ainda não emite os eventos de apropriação. Os itens 4.1 a 4.4 (guias e DARF) foram para o RAD-01.",
-   "checklist": [
-    {
-     "id": "d05",
-     "text": "4.5 Buscar crédito e débito (GET /v1/credits, /v1/debits) e levar ao ERP: hoje só na conciliação, conferir",
-     "done": false
-    },
-    {
-     "id": "d06",
-     "text": "4.6 Recuperar eventos perdidos (GET /v1/events)",
-     "done": false
-    },
-    {
-     "id": "d07",
-     "text": "Boa prática: null não é zero: null = a fonte não informou",
-     "done": false
-    },
-    {
-     "id": "d08",
-     "text": "Boa prática: varredura com marca de tempo e paginação completa, sem reprocessar o que já foi levado ao ERP",
      "done": false
     }
    ]
