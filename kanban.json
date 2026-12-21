@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:25:25.062Z",
+ "updated": "2026-12-21T19:25:31.971Z",
  "cards": [
   {
    "id": "t1",
@@ -423,7 +423,8 @@
    "title": "Conciliação e recuperação",
    "note": "Parcial",
    "tag": "Backend",
-   "progress": 50
+   "progress": 50,
+   "checklist": []
   },
   {
    "id": "s11",
