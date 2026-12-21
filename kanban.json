@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:28:15.458Z",
+ "updated": "2026-12-21T19:28:31.298Z",
  "cards": [
   {
    "id": "t1",
@@ -142,16 +142,6 @@
    "tag": "Backend",
    "progress": 30,
    "checklist": []
-  },
-  {
-   "id": "s4",
-   "frente": "split",
-   "status": "testes",
-   "code": "BE-04",
-   "title": "Conector e simulador do SplitHub",
-   "note": "Parcial; faltam testes",
-   "tag": "Backend",
-   "progress": 60
   },
   {
    "id": "s10",
