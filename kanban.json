@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:27:16.428Z",
+ "updated": "2026-12-21T19:27:19.107Z",
  "cards": [
   {
    "id": "t1",
@@ -733,7 +733,7 @@
   {
    "id": "io3",
    "frente": "split",
-   "status": "fila",
+   "status": "andamento",
    "code": "VOL-01",
    "tag": "Volta",
    "title": "Volta · Webhooks do SplitHub",
