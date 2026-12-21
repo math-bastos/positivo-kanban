@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:02:25.276Z",
+ "updated": "2026-12-21T19:08:23.077Z",
  "cards": [
   {
    "id": "t1",
@@ -153,7 +153,7 @@
     {
      "id": "p01",
      "text": "GitHub Actions (ou o do cliente) — pipeline do PR (CI)",
-     "done": false
+     "done": true
     },
     {
      "id": "p02",
