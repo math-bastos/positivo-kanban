@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:27:47.666Z",
+ "updated": "2026-12-21T19:28:07.266Z",
  "cards": [
   {
    "id": "t1",
@@ -129,16 +129,6 @@
    "code": "BE-03",
    "title": "Mensageria (sistema gerenciador de fila)",
    "note": "Feito; falta teste massivo no broker e no worker",
-   "tag": "Backend",
-   "progress": 85
-  },
-  {
-   "id": "s6",
-   "frente": "split",
-   "status": "testes",
-   "code": "BE-06",
-   "title": "Lotes e carga",
-   "note": "Feito; precisa de mais testes de carga",
    "tag": "Backend",
    "progress": 85
   },
