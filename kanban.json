@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:02:13.377Z",
+ "updated": "2026-12-21T19:02:25.276Z",
  "cards": [
   {
    "id": "t1",
@@ -228,7 +228,7 @@
     {
      "id": "p16",
      "text": "CycloneDX — inventário de pacotes (SBOM)",
-     "done": false
+     "done": true
     },
     {
      "id": "p17",
