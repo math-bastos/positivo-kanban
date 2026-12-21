@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:13:41.745Z",
+ "updated": "2026-12-21T18:15:40.929Z",
  "cards": [
   {
    "id": "t1",
@@ -504,190 +504,6 @@
    "progress": 0
   },
   {
-   "id": "io1",
-   "frente": "split",
-   "status": "andamento",
-   "code": "IDA-01",
-   "tag": "Ida",
-   "title": "Ida · Pegar do ERP (ERP/SAP → Databricks → middleware)",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 1.4 depende do cliente.",
-   "checklist": [
-    {
-     "id": "a01",
-     "text": "1.1 Conector Databricks com leitura incremental por marca (feito contra servidor falso)",
-     "done": false
-    },
-    {
-     "id": "a02",
-     "text": "1.2 Validar o conector contra o Databricks real",
-     "done": false
-    },
-    {
-     "id": "a03",
-     "text": "1.4 Garantir coluna de alteração sem nulos e chave única em cada view (depende do cliente)",
-     "done": false
-    },
-    {
-     "id": "a04",
-     "text": "1.5 De-para de fornecedor e contrato: motor pronto, configurar o cliente",
-     "done": false
-    },
-    {
-     "id": "a05",
-     "text": "1.6 De-para do documento fiscal com df_key, v_bc, cst, c_class_trib e valor por item (depende de 0.2)",
-     "done": false
-    },
-    {
-     "id": "a06",
-     "text": "1.7 Levar as regras do extractor (emitente por direção e NÃO DEFINIDO): conferir se o de-para suporta",
-     "done": false
-    },
-    {
-     "id": "a07",
-     "text": "Boa prática: guardar a última marca lida por view, para retomar depois de falha sem pular nem repetir",
-     "done": false
-    },
-    {
-     "id": "a08",
-     "text": "Boa prática: releitura da mesma janela não duplica nada (processamento idempotente)",
-     "done": false
-    }
-   ]
-  },
-  {
-   "id": "io2",
-   "frente": "split",
-   "status": "andamento",
-   "code": "IDA-02",
-   "tag": "Ida",
-   "title": "Ida · Enviar ao SplitHub (fornecedor → contrato → documento fiscal)",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 2.6 está retido pelo ADR 084 até a decisão. O item 2.6 (comprovante) foi para o RAD-01.",
-   "checklist": [
-    {
-     "id": "b01",
-     "text": "2.1 Autenticar e renovar o token (POST /public/oauth/token)",
-     "done": false
-    },
-    {
-     "id": "b02",
-     "text": "2.2 Enviar fornecedor e guardar o id do SplitHub (/v1/suppliers)",
-     "done": false
-    },
-    {
-     "id": "b03",
-     "text": "2.3 Enviar contrato com o supplier_id (/v1/contracts)",
-     "done": false
-    },
-    {
-     "id": "b04",
-     "text": "2.4 Enviar documento, um a um ou em lote (/v1/fiscal-documents[/batch])",
-     "done": false
-    },
-    {
-     "id": "b05",
-     "text": "2.5 Acompanhar até completed ou error e tratar outcome: conferir recipient_outside_group e recipient_inactive",
-     "done": false
-    },
-    {
-     "id": "b07",
-     "text": "Boa prática: valores monetários sempre como texto decimal (número JSON é recusado com 400)",
-     "done": false
-    },
-    {
-     "id": "b08",
-     "text": "Boa prática: reenvio não duplica: chave de idempotência por documento",
-     "done": false
-    },
-    {
-     "id": "b09",
-     "text": "Boa prática: retry com espera crescente e respeito ao limite de requisições (429)",
-     "done": false
-    },
-    {
-     "id": "b10",
-     "text": "Boa prática: validar a ida inteira contra o sandbox real do SplitHub",
-     "done": false
-    }
-   ]
-  },
-  {
-   "id": "io3",
-   "frente": "split",
-   "status": "andamento",
-   "code": "VOL-01",
-   "tag": "Volta",
-   "title": "Volta · Webhooks do SplitHub",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 3.2 é a prioridade: não está no conector. O item 3.3 (rad.guide_*) foi para o RAD-01.",
-   "checklist": [
-    {
-     "id": "c01",
-     "text": "3.1 Receber, conferir assinatura e deduplicar",
-     "done": false
-    },
-    {
-     "id": "c02",
-     "text": "3.2 PRIORIDADE: tratar credit.batch_registered buscando GET /v1/credits?registered_at=… com paginação",
-     "done": false
-    },
-    {
-     "id": "c04",
-     "text": "3.4 Manter credit.appropriated para quando o SplitHub passar a emitir (depende do SplitHub)",
-     "done": false
-    },
-    {
-     "id": "c05",
-     "text": "3.7 Avaliar se os fiscal_event.* interessam ao ERP (depende de fora)",
-     "done": false
-    },
-    {
-     "id": "c06",
-     "text": "Boa prática: eventos não têm ordem: usar record_version e aplicar o registro inteiro, nunca deltas",
-     "done": false
-    },
-    {
-     "id": "c07",
-     "text": "Boa prática: responder 2xx rápido e processar pela fila",
-     "done": false
-    },
-    {
-     "id": "c08",
-     "text": "Boa prática: IBS e CBS nunca somados: dois créditos, dois débitos, dois eventos",
-     "done": false
-    }
-   ]
-  },
-  {
-   "id": "io4",
-   "frente": "split",
-   "status": "andamento",
-   "code": "VOL-02",
-   "tag": "Volta",
-   "title": "Volta · Consulta por API (crédito, débito e eventos perdidos)",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. Necessário porque o SplitHub ainda não emite os eventos de apropriação. Os itens 4.1 a 4.4 (guias e DARF) foram para o RAD-01.",
-   "checklist": [
-    {
-     "id": "d05",
-     "text": "4.5 Buscar crédito e débito (GET /v1/credits, /v1/debits) e levar ao ERP: hoje só na conciliação, conferir",
-     "done": false
-    },
-    {
-     "id": "d06",
-     "text": "4.6 Recuperar eventos perdidos (GET /v1/events)",
-     "done": false
-    },
-    {
-     "id": "d07",
-     "text": "Boa prática: null não é zero: null = a fonte não informou",
-     "done": false
-    },
-    {
-     "id": "d08",
-     "text": "Boa prática: varredura com marca de tempo e paginação completa, sem reprocessar o que já foi levado ao ERP",
-     "done": false
-    }
-   ]
-  },
-  {
    "id": "rad1",
    "frente": "split",
    "status": "andamento",
@@ -840,6 +656,190 @@
     {
      "id": "e10",
      "text": "Boa prática: cada teste registra volume, tempo, erros e gargalo, para comparar os degraus",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "io1",
+   "frente": "split",
+   "status": "fila",
+   "code": "IDA-01",
+   "tag": "Ida",
+   "title": "Ida · Pegar do ERP (ERP/SAP → Databricks → middleware)",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 1.4 depende do cliente.",
+   "checklist": [
+    {
+     "id": "a01",
+     "text": "1.1 Conector Databricks com leitura incremental por marca (feito contra servidor falso)",
+     "done": false
+    },
+    {
+     "id": "a02",
+     "text": "1.2 Validar o conector contra o Databricks real",
+     "done": false
+    },
+    {
+     "id": "a03",
+     "text": "1.4 Garantir coluna de alteração sem nulos e chave única em cada view (depende do cliente)",
+     "done": false
+    },
+    {
+     "id": "a04",
+     "text": "1.5 De-para de fornecedor e contrato: motor pronto, configurar o cliente",
+     "done": false
+    },
+    {
+     "id": "a05",
+     "text": "1.6 De-para do documento fiscal com df_key, v_bc, cst, c_class_trib e valor por item (depende de 0.2)",
+     "done": false
+    },
+    {
+     "id": "a06",
+     "text": "1.7 Levar as regras do extractor (emitente por direção e NÃO DEFINIDO): conferir se o de-para suporta",
+     "done": false
+    },
+    {
+     "id": "a07",
+     "text": "Boa prática: guardar a última marca lida por view, para retomar depois de falha sem pular nem repetir",
+     "done": false
+    },
+    {
+     "id": "a08",
+     "text": "Boa prática: releitura da mesma janela não duplica nada (processamento idempotente)",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "io2",
+   "frente": "split",
+   "status": "fila",
+   "code": "IDA-02",
+   "tag": "Ida",
+   "title": "Ida · Enviar ao SplitHub (fornecedor → contrato → documento fiscal)",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 2.6 está retido pelo ADR 084 até a decisão. O item 2.6 (comprovante) foi para o RAD-01.",
+   "checklist": [
+    {
+     "id": "b01",
+     "text": "2.1 Autenticar e renovar o token (POST /public/oauth/token)",
+     "done": false
+    },
+    {
+     "id": "b02",
+     "text": "2.2 Enviar fornecedor e guardar o id do SplitHub (/v1/suppliers)",
+     "done": false
+    },
+    {
+     "id": "b03",
+     "text": "2.3 Enviar contrato com o supplier_id (/v1/contracts)",
+     "done": false
+    },
+    {
+     "id": "b04",
+     "text": "2.4 Enviar documento, um a um ou em lote (/v1/fiscal-documents[/batch])",
+     "done": false
+    },
+    {
+     "id": "b05",
+     "text": "2.5 Acompanhar até completed ou error e tratar outcome: conferir recipient_outside_group e recipient_inactive",
+     "done": false
+    },
+    {
+     "id": "b07",
+     "text": "Boa prática: valores monetários sempre como texto decimal (número JSON é recusado com 400)",
+     "done": false
+    },
+    {
+     "id": "b08",
+     "text": "Boa prática: reenvio não duplica: chave de idempotência por documento",
+     "done": false
+    },
+    {
+     "id": "b09",
+     "text": "Boa prática: retry com espera crescente e respeito ao limite de requisições (429)",
+     "done": false
+    },
+    {
+     "id": "b10",
+     "text": "Boa prática: validar a ida inteira contra o sandbox real do SplitHub",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "io3",
+   "frente": "split",
+   "status": "fila",
+   "code": "VOL-01",
+   "tag": "Volta",
+   "title": "Volta · Webhooks do SplitHub",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 3.2 é a prioridade: não está no conector. O item 3.3 (rad.guide_*) foi para o RAD-01.",
+   "checklist": [
+    {
+     "id": "c01",
+     "text": "3.1 Receber, conferir assinatura e deduplicar",
+     "done": false
+    },
+    {
+     "id": "c02",
+     "text": "3.2 PRIORIDADE: tratar credit.batch_registered buscando GET /v1/credits?registered_at=… com paginação",
+     "done": false
+    },
+    {
+     "id": "c04",
+     "text": "3.4 Manter credit.appropriated para quando o SplitHub passar a emitir (depende do SplitHub)",
+     "done": false
+    },
+    {
+     "id": "c05",
+     "text": "3.7 Avaliar se os fiscal_event.* interessam ao ERP (depende de fora)",
+     "done": false
+    },
+    {
+     "id": "c06",
+     "text": "Boa prática: eventos não têm ordem: usar record_version e aplicar o registro inteiro, nunca deltas",
+     "done": false
+    },
+    {
+     "id": "c07",
+     "text": "Boa prática: responder 2xx rápido e processar pela fila",
+     "done": false
+    },
+    {
+     "id": "c08",
+     "text": "Boa prática: IBS e CBS nunca somados: dois créditos, dois débitos, dois eventos",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "io4",
+   "frente": "split",
+   "status": "fila",
+   "code": "VOL-02",
+   "tag": "Volta",
+   "title": "Volta · Consulta por API (crédito, débito e eventos perdidos)",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. Necessário porque o SplitHub ainda não emite os eventos de apropriação. Os itens 4.1 a 4.4 (guias e DARF) foram para o RAD-01.",
+   "checklist": [
+    {
+     "id": "d05",
+     "text": "4.5 Buscar crédito e débito (GET /v1/credits, /v1/debits) e levar ao ERP: hoje só na conciliação, conferir",
+     "done": false
+    },
+    {
+     "id": "d06",
+     "text": "4.6 Recuperar eventos perdidos (GET /v1/events)",
+     "done": false
+    },
+    {
+     "id": "d07",
+     "text": "Boa prática: null não é zero: null = a fonte não informou",
+     "done": false
+    },
+    {
+     "id": "d08",
+     "text": "Boa prática: varredura com marca de tempo e paginação completa, sem reprocessar o que já foi levado ao ERP",
      "done": false
     }
    ]
