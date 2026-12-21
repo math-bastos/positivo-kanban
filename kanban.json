@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:24:00.339Z",
+ "updated": "2026-12-21T19:24:02.471Z",
  "cards": [
   {
    "id": "t1",
@@ -140,6 +140,17 @@
    "note": "Feito; faltam testes e adaptações",
    "tag": "Backend",
    "progress": 80
+  },
+  {
+   "id": "s9",
+   "frente": "split",
+   "status": "testes",
+   "code": "BE-09",
+   "title": "De-para configurável",
+   "note": "Em construção",
+   "tag": "Backend",
+   "progress": 30,
+   "checklist": []
   },
   {
    "id": "q2",
@@ -412,17 +423,6 @@
    "note": "Parcial",
    "tag": "Backend",
    "progress": 50
-  },
-  {
-   "id": "s9",
-   "frente": "split",
-   "status": "andamento",
-   "code": "BE-09",
-   "title": "De-para configurável",
-   "note": "Em construção",
-   "tag": "Backend",
-   "progress": 30,
-   "checklist": []
   },
   {
    "id": "s11",
