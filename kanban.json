@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:24:02.471Z",
+ "updated": "2026-12-21T19:24:09.880Z",
  "cards": [
   {
    "id": "t1",
@@ -392,7 +392,8 @@
    "title": "Banco de dados, estrutura e nomenclaturas",
    "note": "Feito; adaptando alguns itens",
    "tag": "Backend",
-   "progress": 90
+   "progress": 90,
+   "checklist": []
   },
   {
    "id": "s7",
