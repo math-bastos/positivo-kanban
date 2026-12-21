@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:10:32.664Z",
+ "updated": "2026-12-21T18:10:38.454Z",
  "cards": [
   {
    "id": "t1",
@@ -627,7 +627,7 @@
     {
      "id": "c01",
      "text": "3.1 Receber, conferir assinatura e deduplicar",
-     "done": true
+     "done": false
     },
     {
      "id": "c02",
@@ -642,7 +642,7 @@
     {
      "id": "c04",
      "text": "3.4 Manter credit.appropriated para quando o SplitHub passar a emitir (depende do SplitHub)",
-     "done": true
+     "done": false
     },
     {
      "id": "c05",
