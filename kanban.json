@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:26:37.906Z",
+ "updated": "2026-12-21T19:26:41.983Z",
  "cards": [
   {
    "id": "t1",
@@ -435,16 +435,6 @@
    "note": "Em construção",
    "tag": "Front",
    "progress": 30
-  },
-  {
-   "id": "f3",
-   "frente": "split",
-   "status": "andamento",
-   "code": "FE-03",
-   "title": "Fluxo de telas: Garantia de créditos",
-   "note": "",
-   "tag": "Front",
-   "progress": 40
   },
   {
    "id": "f4",
