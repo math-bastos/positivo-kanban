@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:26:46.867Z",
+ "updated": "2026-12-21T19:27:14.936Z",
  "cards": [
   {
    "id": "t1",
@@ -533,6 +533,57 @@
    ]
   },
   {
+   "id": "io1",
+   "frente": "split",
+   "status": "andamento",
+   "code": "IDA-01",
+   "tag": "Ida",
+   "title": "Ida · Pegar do ERP (ERP/SAP → Databricks → middleware)",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 1.4 depende do cliente.",
+   "checklist": [
+    {
+     "id": "a01",
+     "text": "1.1 Conector Databricks com leitura incremental por marca (feito contra servidor falso)",
+     "done": false
+    },
+    {
+     "id": "a02",
+     "text": "1.2 Validar o conector contra o Databricks real",
+     "done": false
+    },
+    {
+     "id": "a03",
+     "text": "1.4 Garantir coluna de alteração sem nulos e chave única em cada view (depende do cliente)",
+     "done": false
+    },
+    {
+     "id": "a04",
+     "text": "1.5 De-para de fornecedor e contrato: motor pronto, configurar o cliente",
+     "done": false
+    },
+    {
+     "id": "a05",
+     "text": "1.6 De-para do documento fiscal com df_key, v_bc, cst, c_class_trib e valor por item (depende de 0.2)",
+     "done": false
+    },
+    {
+     "id": "a06",
+     "text": "1.7 Levar as regras do extractor (emitente por direção e NÃO DEFINIDO): conferir se o de-para suporta",
+     "done": false
+    },
+    {
+     "id": "a07",
+     "text": "Boa prática: guardar a última marca lida por view, para retomar depois de falha sem pular nem repetir",
+     "done": false
+    },
+    {
+     "id": "a08",
+     "text": "Boa prática: releitura da mesma janela não duplica nada (processamento idempotente)",
+     "done": false
+    }
+   ]
+  },
+  {
    "id": "s13",
    "frente": "split",
    "status": "fila",
@@ -619,57 +670,6 @@
     {
      "id": "e10",
      "text": "Boa prática: cada teste registra volume, tempo, erros e gargalo, para comparar os degraus",
-     "done": false
-    }
-   ]
-  },
-  {
-   "id": "io1",
-   "frente": "split",
-   "status": "fila",
-   "code": "IDA-01",
-   "tag": "Ida",
-   "title": "Ida · Pegar do ERP (ERP/SAP → Databricks → middleware)",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 1.4 depende do cliente.",
-   "checklist": [
-    {
-     "id": "a01",
-     "text": "1.1 Conector Databricks com leitura incremental por marca (feito contra servidor falso)",
-     "done": false
-    },
-    {
-     "id": "a02",
-     "text": "1.2 Validar o conector contra o Databricks real",
-     "done": false
-    },
-    {
-     "id": "a03",
-     "text": "1.4 Garantir coluna de alteração sem nulos e chave única em cada view (depende do cliente)",
-     "done": false
-    },
-    {
-     "id": "a04",
-     "text": "1.5 De-para de fornecedor e contrato: motor pronto, configurar o cliente",
-     "done": false
-    },
-    {
-     "id": "a05",
-     "text": "1.6 De-para do documento fiscal com df_key, v_bc, cst, c_class_trib e valor por item (depende de 0.2)",
-     "done": false
-    },
-    {
-     "id": "a06",
-     "text": "1.7 Levar as regras do extractor (emitente por direção e NÃO DEFINIDO): conferir se o de-para suporta",
-     "done": false
-    },
-    {
-     "id": "a07",
-     "text": "Boa prática: guardar a última marca lida por view, para retomar depois de falha sem pular nem repetir",
-     "done": false
-    },
-    {
-     "id": "a08",
-     "text": "Boa prática: releitura da mesma janela não duplica nada (processamento idempotente)",
      "done": false
     }
    ]
