@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:27:14.936Z",
+ "updated": "2026-12-21T19:27:16.428Z",
  "cards": [
   {
    "id": "t1",
@@ -584,6 +584,62 @@
    ]
   },
   {
+   "id": "io2",
+   "frente": "split",
+   "status": "andamento",
+   "code": "IDA-02",
+   "tag": "Ida",
+   "title": "Ida · Enviar ao SplitHub (fornecedor → contrato → documento fiscal)",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 2.6 está retido pelo ADR 084 até a decisão. O item 2.6 (comprovante) foi para o RAD-01.",
+   "checklist": [
+    {
+     "id": "b01",
+     "text": "2.1 Autenticar e renovar o token (POST /public/oauth/token)",
+     "done": false
+    },
+    {
+     "id": "b02",
+     "text": "2.2 Enviar fornecedor e guardar o id do SplitHub (/v1/suppliers)",
+     "done": false
+    },
+    {
+     "id": "b03",
+     "text": "2.3 Enviar contrato com o supplier_id (/v1/contracts)",
+     "done": false
+    },
+    {
+     "id": "b04",
+     "text": "2.4 Enviar documento, um a um ou em lote (/v1/fiscal-documents[/batch])",
+     "done": false
+    },
+    {
+     "id": "b05",
+     "text": "2.5 Acompanhar até completed ou error e tratar outcome: conferir recipient_outside_group e recipient_inactive",
+     "done": false
+    },
+    {
+     "id": "b07",
+     "text": "Boa prática: valores monetários sempre como texto decimal (número JSON é recusado com 400)",
+     "done": false
+    },
+    {
+     "id": "b08",
+     "text": "Boa prática: reenvio não duplica: chave de idempotência por documento",
+     "done": false
+    },
+    {
+     "id": "b09",
+     "text": "Boa prática: retry com espera crescente e respeito ao limite de requisições (429)",
+     "done": false
+    },
+    {
+     "id": "b10",
+     "text": "Boa prática: validar a ida inteira contra o sandbox real do SplitHub",
+     "done": false
+    }
+   ]
+  },
+  {
    "id": "s13",
    "frente": "split",
    "status": "fila",
@@ -670,62 +726,6 @@
     {
      "id": "e10",
      "text": "Boa prática: cada teste registra volume, tempo, erros e gargalo, para comparar os degraus",
-     "done": false
-    }
-   ]
-  },
-  {
-   "id": "io2",
-   "frente": "split",
-   "status": "fila",
-   "code": "IDA-02",
-   "tag": "Ida",
-   "title": "Ida · Enviar ao SplitHub (fornecedor → contrato → documento fiscal)",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. 2.6 está retido pelo ADR 084 até a decisão. O item 2.6 (comprovante) foi para o RAD-01.",
-   "checklist": [
-    {
-     "id": "b01",
-     "text": "2.1 Autenticar e renovar o token (POST /public/oauth/token)",
-     "done": false
-    },
-    {
-     "id": "b02",
-     "text": "2.2 Enviar fornecedor e guardar o id do SplitHub (/v1/suppliers)",
-     "done": false
-    },
-    {
-     "id": "b03",
-     "text": "2.3 Enviar contrato com o supplier_id (/v1/contracts)",
-     "done": false
-    },
-    {
-     "id": "b04",
-     "text": "2.4 Enviar documento, um a um ou em lote (/v1/fiscal-documents[/batch])",
-     "done": false
-    },
-    {
-     "id": "b05",
-     "text": "2.5 Acompanhar até completed ou error e tratar outcome: conferir recipient_outside_group e recipient_inactive",
-     "done": false
-    },
-    {
-     "id": "b07",
-     "text": "Boa prática: valores monetários sempre como texto decimal (número JSON é recusado com 400)",
-     "done": false
-    },
-    {
-     "id": "b08",
-     "text": "Boa prática: reenvio não duplica: chave de idempotência por documento",
-     "done": false
-    },
-    {
-     "id": "b09",
-     "text": "Boa prática: retry com espera crescente e respeito ao limite de requisições (429)",
-     "done": false
-    },
-    {
-     "id": "b10",
-     "text": "Boa prática: validar a ida inteira contra o sandbox real do SplitHub",
      "done": false
     }
    ]
