@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:10:24.013Z",
+ "updated": "2026-12-21T18:10:32.664Z",
  "cards": [
   {
    "id": "t1",
@@ -566,22 +566,22 @@
     {
      "id": "b01",
      "text": "2.1 Autenticar e renovar o token (POST /public/oauth/token)",
-     "done": true
+     "done": false
     },
     {
      "id": "b02",
      "text": "2.2 Enviar fornecedor e guardar o id do SplitHub (/v1/suppliers)",
-     "done": true
+     "done": false
     },
     {
      "id": "b03",
      "text": "2.3 Enviar contrato com o supplier_id (/v1/contracts)",
-     "done": true
+     "done": false
     },
     {
      "id": "b04",
      "text": "2.4 Enviar documento, um a um ou em lote (/v1/fiscal-documents[/batch])",
-     "done": true
+     "done": false
     },
     {
      "id": "b05",
