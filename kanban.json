@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:13:23.889Z",
+ "updated": "2026-12-21T18:13:41.745Z",
  "cards": [
   {
    "id": "t1",
@@ -662,8 +662,8 @@
    "status": "andamento",
    "code": "VOL-02",
    "tag": "Volta",
-   "title": "Volta · Consulta por API (guias, DARF, crédito e débito)",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. Necessário porque o SplitHub ainda não emite os eventos de guia nem de apropriação. O middleware não emite DARF: busca o que o cliente emitiu. Os itens 4.1 a 4.4 (guias e DARF) foram para o RAD-01.",
+   "title": "Volta · Consulta por API (crédito, débito e eventos perdidos)",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. Necessário porque o SplitHub ainda não emite os eventos de apropriação. Os itens 4.1 a 4.4 (guias e DARF) foram para o RAD-01.",
    "checklist": [
     {
      "id": "d05",
