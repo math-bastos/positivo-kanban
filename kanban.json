@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:29:27.822Z",
+ "updated": "2026-12-21T19:46:29.633Z",
  "cards": [
   {
    "id": "t1",
@@ -696,6 +696,11 @@
     {
      "id": "e10",
      "text": "Boa prática: cada teste registra volume, tempo, erros e gargalo, para comparar os degraus",
+     "done": false
+    },
+    {
+     "id": "imxxor4yjby5",
+     "text": "Possíveis ajustes",
      "done": false
     }
    ]
