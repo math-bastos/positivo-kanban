@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:15:40.929Z",
+ "updated": "2026-12-21T18:15:42.211Z",
  "cards": [
   {
    "id": "t1",
@@ -504,102 +504,6 @@
    "progress": 0
   },
   {
-   "id": "rad1",
-   "frente": "split",
-   "status": "andamento",
-   "code": "RAD-01",
-   "tag": "Volta",
-   "title": "DARF/RAD · Guia, DARF, pagamento pelo ERP e comprovante",
-   "note": "Escopo (D-02): só o pagamento pelo ERP. O middleware não emite DARF: busca o que o cliente emitiu no SplitHub e leva ao ERP. Junta os itens 2.6, 3.3 e 4.1 a 4.4 das listas de ida e volta. Rotas pela spec v2.10.1 (as /v1/rad/* do resumo são da v1.x). Lacunas conhecidas: IBS sem fonte (só aparece DARF CBS) e zero guias confirmadas em homologação (resumo, Anexo E).",
-   "checklist": [
-    {
-     "id": "r01",
-     "text": "Receber o aviso da guia: rad.darf_received e rad.darf_batch_received, aceitando também os novos rad.guide_* (3.3)",
-     "done": false
-    },
-    {
-     "id": "r02",
-     "text": "Varredura periódica das guias em GET /v1/supplier-invoices/guides: uma linha por guia e por tributo (4.1)",
-     "done": false
-    },
-    {
-     "id": "r03",
-     "text": "Ler o DARF que o cliente emitiu no SplitHub, no campo darfs: código de barras, PIX, valor e vencimento (4.2)",
-     "done": false
-    },
-    {
-     "id": "r04",
-     "text": "Baixar o PDF do DARF (GET …/guides/cbs/darfs/{darf_id}/pdf) (4.3)",
-     "done": false
-    },
-    {
-     "id": "r05",
-     "text": "Tratar guia sem DARF (no IBS é sempre vazio), DARF vencido (expired) e já pago (paid); reemissão é do cliente no SplitHub (4.4)",
-     "done": false
-    },
-    {
-     "id": "r06",
-     "text": "Levar a guia e o DARF ao ERP pelas APIs do cliente (D-09), com valor, vencimento e código de barras ou PIX",
-     "done": false
-    },
-    {
-     "id": "r07",
-     "text": "Ler o retorno do pagamento no ERP: Pix (end_to_end_id, txid) ou boleto pelo retorno CNAB 240 (segmentos J, O e Z)",
-     "done": false
-    },
-    {
-     "id": "r08",
-     "text": "Enviar o comprovante (/v1/uploads e …/guides/{tax_type}/payment) com erp_payment_id: retido no ADR 084, decidir e liberar (2.6)",
-     "done": false
-    },
-    {
-     "id": "r09",
-     "text": "Acompanhar a confirmação: rad.proof_received (success, pending, failed) e rfb_tracking.rdoc_status até confirmed",
-     "done": false
-    },
-    {
-     "id": "r10",
-     "text": "Reconciliar guias, créditos e débitos periodicamente, pelo balances e não pelo status",
-     "done": false
-    },
-    {
-     "id": "r11",
-     "text": "Validar o ciclo inteiro no sandbox real: guia gerada → paga → comprovada → confirmada na RFB (em homologação, zero guias confirmadas)",
-     "done": false
-    },
-    {
-     "id": "r12",
-     "text": "Boa prática: enviar comprovante só com pagamento efetivado (ocorrência 00 FEBRABAN); agendamento (BD) não comprova",
-     "done": false
-    },
-    {
-     "id": "r13",
-     "text": "Boa prática: conferir antes de enviar: valor pago = valor do título − descontos + juros e multa",
-     "done": false
-    },
-    {
-     "id": "r14",
-     "text": "Boa prática: CBS e IBS sempre separados: uma guia, um pagamento e um comprovante por tributo",
-     "done": false
-    },
-    {
-     "id": "r15",
-     "text": "Boa prática: guia é documento de arrecadação (código de barras começa com 8) e no CNAB costuma vir no Segmento O",
-     "done": false
-    },
-    {
-     "id": "r16",
-     "text": "Boa prática: erp_payment_id em todo comprovante, para rastrear o pagamento de ponta a ponta",
-     "done": false
-    },
-    {
-     "id": "r17",
-     "text": "Boa prática: alertar guia a vencer e atrasada (overdue) antes do prazo, não depois",
-     "done": false
-    }
-   ]
-  },
-  {
    "id": "io5",
    "frente": "split",
    "status": "fila",
@@ -840,6 +744,102 @@
     {
      "id": "d08",
      "text": "Boa prática: varredura com marca de tempo e paginação completa, sem reprocessar o que já foi levado ao ERP",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "rad1",
+   "frente": "split",
+   "status": "fila",
+   "code": "RAD-01",
+   "tag": "Volta",
+   "title": "DARF/RAD · Guia, DARF, pagamento pelo ERP e comprovante",
+   "note": "Escopo (D-02): só o pagamento pelo ERP. O middleware não emite DARF: busca o que o cliente emitiu no SplitHub e leva ao ERP. Junta os itens 2.6, 3.3 e 4.1 a 4.4 das listas de ida e volta. Rotas pela spec v2.10.1 (as /v1/rad/* do resumo são da v1.x). Lacunas conhecidas: IBS sem fonte (só aparece DARF CBS) e zero guias confirmadas em homologação (resumo, Anexo E).",
+   "checklist": [
+    {
+     "id": "r01",
+     "text": "Receber o aviso da guia: rad.darf_received e rad.darf_batch_received, aceitando também os novos rad.guide_* (3.3)",
+     "done": false
+    },
+    {
+     "id": "r02",
+     "text": "Varredura periódica das guias em GET /v1/supplier-invoices/guides: uma linha por guia e por tributo (4.1)",
+     "done": false
+    },
+    {
+     "id": "r03",
+     "text": "Ler o DARF que o cliente emitiu no SplitHub, no campo darfs: código de barras, PIX, valor e vencimento (4.2)",
+     "done": false
+    },
+    {
+     "id": "r04",
+     "text": "Baixar o PDF do DARF (GET …/guides/cbs/darfs/{darf_id}/pdf) (4.3)",
+     "done": false
+    },
+    {
+     "id": "r05",
+     "text": "Tratar guia sem DARF (no IBS é sempre vazio), DARF vencido (expired) e já pago (paid); reemissão é do cliente no SplitHub (4.4)",
+     "done": false
+    },
+    {
+     "id": "r06",
+     "text": "Levar a guia e o DARF ao ERP pelas APIs do cliente (D-09), com valor, vencimento e código de barras ou PIX",
+     "done": false
+    },
+    {
+     "id": "r07",
+     "text": "Ler o retorno do pagamento no ERP: Pix (end_to_end_id, txid) ou boleto pelo retorno CNAB 240 (segmentos J, O e Z)",
+     "done": false
+    },
+    {
+     "id": "r08",
+     "text": "Enviar o comprovante (/v1/uploads e …/guides/{tax_type}/payment) com erp_payment_id: retido no ADR 084, decidir e liberar (2.6)",
+     "done": false
+    },
+    {
+     "id": "r09",
+     "text": "Acompanhar a confirmação: rad.proof_received (success, pending, failed) e rfb_tracking.rdoc_status até confirmed",
+     "done": false
+    },
+    {
+     "id": "r10",
+     "text": "Reconciliar guias, créditos e débitos periodicamente, pelo balances e não pelo status",
+     "done": false
+    },
+    {
+     "id": "r11",
+     "text": "Validar o ciclo inteiro no sandbox real: guia gerada → paga → comprovada → confirmada na RFB (em homologação, zero guias confirmadas)",
+     "done": false
+    },
+    {
+     "id": "r12",
+     "text": "Boa prática: enviar comprovante só com pagamento efetivado (ocorrência 00 FEBRABAN); agendamento (BD) não comprova",
+     "done": false
+    },
+    {
+     "id": "r13",
+     "text": "Boa prática: conferir antes de enviar: valor pago = valor do título − descontos + juros e multa",
+     "done": false
+    },
+    {
+     "id": "r14",
+     "text": "Boa prática: CBS e IBS sempre separados: uma guia, um pagamento e um comprovante por tributo",
+     "done": false
+    },
+    {
+     "id": "r15",
+     "text": "Boa prática: guia é documento de arrecadação (código de barras começa com 8) e no CNAB costuma vir no Segmento O",
+     "done": false
+    },
+    {
+     "id": "r16",
+     "text": "Boa prática: erp_payment_id em todo comprovante, para rastrear o pagamento de ponta a ponta",
+     "done": false
+    },
+    {
+     "id": "r17",
+     "text": "Boa prática: alertar guia a vencer e atrasada (overdue) antes do prazo, não depois",
      "done": false
     }
    ]
