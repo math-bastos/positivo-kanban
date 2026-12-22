@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:46:29.633Z",
+ "updated": "2026-12-22T13:24:01.786Z",
  "cards": [
   {
    "id": "t1",
@@ -503,7 +503,7 @@
     {
      "id": "a01",
      "text": "1.1 Conector Databricks com leitura incremental por marca (feito contra servidor falso)",
-     "done": false
+     "done": true
     },
     {
      "id": "a02",
@@ -523,7 +523,7 @@
     {
      "id": "a05",
      "text": "1.6 De-para do documento fiscal com df_key, v_bc, cst, c_class_trib e valor por item (depende de 0.2)",
-     "done": false
+     "done": true
     },
     {
      "id": "a06",
