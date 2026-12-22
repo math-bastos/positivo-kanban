@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:02:32.129Z",
+ "updated": "2026-12-22T21:40:10.174Z",
  "cards": [
   {
    "id": "t1",
@@ -701,6 +701,67 @@
     {
      "id": "imxxor4yjby5",
      "text": "Possíveis ajustes",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "api1",
+   "frente": "split",
+   "status": "fila",
+   "code": "INT-01",
+   "tag": "Ida",
+   "title": "Ida · Integração por API direta do cliente (o cliente envia, o middleware recebe)",
+   "note": "O cliente cria as APIs de envio e o middleware recebe esses dados. Alternativa ou complemento à ida pelo data lake (D-09), que segue sendo o caminho para janeiro.",
+   "checklist": [
+    {
+     "id": "n01",
+     "text": "Definir com o cliente o contrato da API de envio: fornecedor, contrato e documento fiscal, com campos e formato (OpenAPI)",
+     "done": false
+    },
+    {
+     "id": "n02",
+     "text": "Decidir o modelo: o cliente chama um endpoint de recebimento do middleware (push) ou o middleware consulta as APIs do cliente (pull)",
+     "done": false
+    },
+    {
+     "id": "n03",
+     "text": "Autenticação entre os sistemas (ex.: OAuth client credentials ou mTLS) e guarda das credenciais",
+     "done": false
+    },
+    {
+     "id": "n04",
+     "text": "Endpoint de recebimento no middleware: validar o payload, enfileirar e responder rápido",
+     "done": false
+    },
+    {
+     "id": "n05",
+     "text": "Reaproveitar a partir da fila o mesmo de-para e o mesmo fluxo de ida do Databricks",
+     "done": false
+    },
+    {
+     "id": "n06",
+     "text": "Ambiente de homologação do cliente para testar ponta a ponta",
+     "done": false
+    },
+    {
+     "id": "n07",
+     "text": "Boa prática: idempotência pela chave do documento (reenvio do cliente não duplica)",
+     "done": false
+    },
+    {
+     "id": "n08",
+     "text": "Boa prática: valores monetários em texto decimal e IBS e CBS separados também na API do cliente",
+     "done": false
+    },
+    {
+     "id": "n09",
+     "text": "Boa prática: API versionada (/v1) e documentada em OpenAPI antes de codificar",
+     "done": false
+    },
+    {
+     "id": "n10",
+     "text": "Boa prática: erro de validação claro (400 dizendo o campo) e registro de tudo que chegou, para reprocessar",
      "done": false
     }
    ]
