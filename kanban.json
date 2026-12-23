@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:14:05.363Z",
+ "updated": "2026-12-23T16:14:59.982Z",
  "cards": [
   {
    "id": "t1",
@@ -180,7 +180,7 @@
     {
      "id": "p06",
      "text": "Renovate — atualização de dependências",
-     "done": false
+     "done": true
     },
     {
      "id": "p07",
@@ -190,7 +190,7 @@
     {
      "id": "p08",
      "text": "SonarQube Community — evolução da qualidade",
-     "done": false
+     "done": true
     },
     {
      "id": "p09",
@@ -220,12 +220,12 @@
     {
      "id": "p14",
      "text": "Aspire Dashboard — logs e traces",
-     "done": false
+     "done": true
     },
     {
      "id": "p15",
      "text": "Uptime Kuma — saúde da aplicação",
-     "done": false
+     "done": true
     },
     {
      "id": "p16",
@@ -235,7 +235,7 @@
     {
      "id": "p17",
      "text": "Dependency-Track — acompanhar pacotes entregues (opcional)",
-     "done": false
+     "done": true
     },
     {
      "id": "p18",
