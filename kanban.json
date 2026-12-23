@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:17:18.932Z",
+ "updated": "2026-12-23T16:17:22.580Z",
  "cards": [
   {
    "id": "t1",
@@ -141,7 +141,8 @@
    "title": "Mensageria (sistema gerenciador de fila)",
    "note": "Feito; falta teste massivo no broker e no worker",
    "tag": "Backend",
-   "progress": 85
+   "progress": 85,
+   "checklist": []
   },
   {
    "id": "q2",
