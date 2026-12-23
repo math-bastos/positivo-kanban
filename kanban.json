@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:40:10.174Z",
+ "updated": "2026-12-23T13:12:14.940Z",
  "cards": [
   {
    "id": "t1",
@@ -528,7 +528,7 @@
     {
      "id": "a06",
      "text": "1.7 Levar as regras do extractor (emitente por direção e NÃO DEFINIDO): conferir se o de-para suporta",
-     "done": false
+     "done": true
     },
     {
      "id": "a07",
