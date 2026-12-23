@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:09:56.696Z",
+ "updated": "2026-12-23T16:10:30.507Z",
  "cards": [
   {
    "id": "t1",
@@ -473,7 +473,7 @@
     {
      "id": "r01",
      "text": "Receber o aviso da guia: rad.darf_received e rad.darf_batch_received, aceitando também os novos rad.guide_* (3.3)",
-     "done": false
+     "done": true
     },
     {
      "id": "r02",
