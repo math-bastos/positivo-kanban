@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:51:29.644Z",
+ "updated": "2026-12-23T16:09:36.834Z",
  "cards": [
   {
    "id": "t1",
@@ -645,7 +645,7 @@
     {
      "id": "b07",
      "text": "Boa prática: valores monetários sempre como texto decimal (número JSON é recusado com 400)",
-     "done": false
+     "done": true
     },
     {
      "id": "b08",
