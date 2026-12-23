@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:10:30.507Z",
+ "updated": "2026-12-23T16:11:22.101Z",
  "cards": [
   {
    "id": "t1",
@@ -478,22 +478,22 @@
     {
      "id": "r02",
      "text": "Varredura periódica das guias em GET /v1/supplier-invoices/guides: uma linha por guia e por tributo (4.1)",
-     "done": false
+     "done": true
     },
     {
      "id": "r03",
      "text": "Ler o DARF que o cliente emitiu no SplitHub, no campo darfs: código de barras, PIX, valor e vencimento (4.2)",
-     "done": false
+     "done": true
     },
     {
      "id": "r04",
      "text": "Baixar o PDF do DARF (GET …/guides/cbs/darfs/{darf_id}/pdf) (4.3)",
-     "done": false
+     "done": true
     },
     {
      "id": "r05",
      "text": "Tratar guia sem DARF (no IBS é sempre vazio), DARF vencido (expired) e já pago (paid); reemissão é do cliente no SplitHub (4.4)",
-     "done": false
+     "done": true
     },
     {
      "id": "r06",
@@ -513,7 +513,7 @@
     {
      "id": "r09",
      "text": "Acompanhar a confirmação: rad.proof_received (success, pending, failed) e rfb_tracking.rdoc_status até confirmed",
-     "done": false
+     "done": true
     },
     {
      "id": "r10",
@@ -543,17 +543,17 @@
     {
      "id": "r15",
      "text": "Boa prática: guia é documento de arrecadação (código de barras começa com 8) e no CNAB costuma vir no Segmento O",
-     "done": false
+     "done": true
     },
     {
      "id": "r16",
      "text": "Boa prática: erp_payment_id em todo comprovante, para rastrear o pagamento de ponta a ponta",
-     "done": false
+     "done": true
     },
     {
      "id": "r17",
      "text": "Boa prática: alertar guia a vencer e atrasada (overdue) antes do prazo, não depois",
-     "done": false
+     "done": true
     }
    ]
   },
