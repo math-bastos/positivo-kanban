@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:46:09.628Z",
+ "updated": "2026-12-23T13:46:22.287Z",
  "cards": [
   {
    "id": "t1",
@@ -584,7 +584,7 @@
     {
      "id": "b08",
      "text": "Boa prática: reenvio não duplica: chave de idempotência por documento",
-     "done": false
+     "done": true
     },
     {
      "id": "b09",
