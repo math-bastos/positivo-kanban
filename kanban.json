@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:16:56.181Z",
+ "updated": "2026-12-23T16:17:18.932Z",
  "cards": [
   {
    "id": "t1",
@@ -123,6 +123,17 @@
    "checklist": []
   },
   {
+   "id": "s9",
+   "frente": "split",
+   "status": "entregue",
+   "code": "BE-09",
+   "title": "De-para configurável",
+   "note": "Em construção",
+   "tag": "Backend",
+   "progress": 30,
+   "checklist": []
+  },
+  {
    "id": "s3",
    "frente": "split",
    "status": "testes",
@@ -131,17 +142,6 @@
    "note": "Feito; falta teste massivo no broker e no worker",
    "tag": "Backend",
    "progress": 85
-  },
-  {
-   "id": "s9",
-   "frente": "split",
-   "status": "testes",
-   "code": "BE-09",
-   "title": "De-para configurável",
-   "note": "Em construção",
-   "tag": "Backend",
-   "progress": 30,
-   "checklist": []
   },
   {
    "id": "q2",
