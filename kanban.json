@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:20:50.147Z",
+ "updated": "2026-12-23T18:54:22.065Z",
  "cards": [
   {
    "id": "t1",
@@ -428,7 +428,7 @@
     {
      "id": "e05",
      "text": "7.4 (Antes dos grandes) Teste de carga em degraus de 1, 10 e 100 milhões, ida e volta juntas",
-     "done": false
+     "done": true
     },
     {
      "id": "e06",
