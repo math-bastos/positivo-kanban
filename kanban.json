@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:09:49.946Z",
+ "updated": "2026-12-23T16:09:56.696Z",
  "cards": [
   {
    "id": "t1",
@@ -295,8 +295,8 @@
     },
     {
      "id": "m06",
-     "text": "Renovate — atualização de dependências",
-     "done": false
+     "text": "Renovate — atualização de dependências, não vai ser usado",
+     "done": true
     },
     {
      "id": "m07",
