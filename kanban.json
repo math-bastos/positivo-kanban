@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:12:55.421Z",
+ "updated": "2026-12-23T13:29:29.451Z",
  "cards": [
   {
    "id": "t1",
@@ -559,7 +559,7 @@
     {
      "id": "b02",
      "text": "2.2 Enviar fornecedor e guardar o id do SplitHub (/v1/suppliers)",
-     "done": false
+     "done": true
     },
     {
      "id": "b03",
