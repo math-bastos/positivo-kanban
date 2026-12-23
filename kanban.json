@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:37:31.835Z",
+ "updated": "2026-12-23T14:51:29.644Z",
  "cards": [
   {
    "id": "t1",
@@ -396,6 +396,72 @@
    "progress": 30
   },
   {
+   "id": "io5",
+   "frente": "split",
+   "status": "andamento",
+   "code": "PERF-01",
+   "tag": "Performance",
+   "title": "Performance · Metas, métricas e testes de carga (ida e volta)",
+   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. O teste de carga (6.6) é detalhado no 7.4. 7.8 depende da Eldorado.",
+   "checklist": [
+    {
+     "id": "e01",
+     "text": "7.1 (Agora) Definir metas: notas por segundo, pico e tempo máximo de entrega",
+     "done": false
+    },
+    {
+     "id": "e02",
+     "text": "7.8 (Agora) Confirmar com a Eldorado a capacidade testada e o limite de requisições",
+     "done": false
+    },
+    {
+     "id": "e03",
+     "text": "7.2 (Janeiro) Métricas e alarmes: idade da fila, erros, CPU e disco do banco; conferir o que já existe",
+     "done": false
+    },
+    {
+     "id": "e04",
+     "text": "7.3 (Janeiro) Teste curto com o volume dos clientes pequenos e folga de 10 vezes",
+     "done": false
+    },
+    {
+     "id": "e05",
+     "text": "7.4 (Antes dos grandes) Teste de carga em degraus de 1, 10 e 100 milhões, ida e volta juntas",
+     "done": false
+    },
+    {
+     "id": "e06",
+     "text": "7.5 (Antes dos grandes) Envio sempre em lote: conferir",
+     "done": false
+    },
+    {
+     "id": "e07",
+     "text": "7.6 (Antes dos grandes) Várias réplicas e workers separados por função: conferir",
+     "done": false
+    },
+    {
+     "id": "e08",
+     "text": "7.7 (Antes dos grandes) Expurgo das linhas e decisão sobre particionamento",
+     "done": false
+    },
+    {
+     "id": "e09",
+     "text": "Boa prática: medir antes de otimizar: o 7.3 vira a linha de base dos próximos testes",
+     "done": false
+    },
+    {
+     "id": "e10",
+     "text": "Boa prática: cada teste registra volume, tempo, erros e gargalo, para comparar os degraus",
+     "done": false
+    },
+    {
+     "id": "imxxor4yjby5",
+     "text": "Possíveis ajustes",
+     "done": false
+    }
+   ]
+  },
+  {
    "id": "rad1",
    "frente": "split",
    "status": "andamento",
@@ -638,72 +704,6 @@
    "note": "Futuramente",
    "tag": "Backend",
    "progress": 0
-  },
-  {
-   "id": "io5",
-   "frente": "split",
-   "status": "fila",
-   "code": "PERF-01",
-   "tag": "Performance",
-   "title": "Performance · Metas, métricas e testes de carga (ida e volta)",
-   "note": "Base: visão geral do middleware (17/12), spec SplitHub v2.10.1 e catálogo de eventos (10/12). \"Feito\" = feito só contra simulador. O teste de carga (6.6) é detalhado no 7.4. 7.8 depende da Eldorado.",
-   "checklist": [
-    {
-     "id": "e01",
-     "text": "7.1 (Agora) Definir metas: notas por segundo, pico e tempo máximo de entrega",
-     "done": false
-    },
-    {
-     "id": "e02",
-     "text": "7.8 (Agora) Confirmar com a Eldorado a capacidade testada e o limite de requisições",
-     "done": false
-    },
-    {
-     "id": "e03",
-     "text": "7.2 (Janeiro) Métricas e alarmes: idade da fila, erros, CPU e disco do banco; conferir o que já existe",
-     "done": false
-    },
-    {
-     "id": "e04",
-     "text": "7.3 (Janeiro) Teste curto com o volume dos clientes pequenos e folga de 10 vezes",
-     "done": false
-    },
-    {
-     "id": "e05",
-     "text": "7.4 (Antes dos grandes) Teste de carga em degraus de 1, 10 e 100 milhões, ida e volta juntas",
-     "done": false
-    },
-    {
-     "id": "e06",
-     "text": "7.5 (Antes dos grandes) Envio sempre em lote: conferir",
-     "done": false
-    },
-    {
-     "id": "e07",
-     "text": "7.6 (Antes dos grandes) Várias réplicas e workers separados por função: conferir",
-     "done": false
-    },
-    {
-     "id": "e08",
-     "text": "7.7 (Antes dos grandes) Expurgo das linhas e decisão sobre particionamento",
-     "done": false
-    },
-    {
-     "id": "e09",
-     "text": "Boa prática: medir antes de otimizar: o 7.3 vira a linha de base dos próximos testes",
-     "done": false
-    },
-    {
-     "id": "e10",
-     "text": "Boa prática: cada teste registra volume, tempo, erros e gargalo, para comparar os degraus",
-     "done": false
-    },
-    {
-     "id": "imxxor4yjby5",
-     "text": "Possíveis ajustes",
-     "done": false
-    }
-   ]
   },
   {
    "id": "api1",
