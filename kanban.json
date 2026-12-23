@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:29:29.451Z",
+ "updated": "2026-12-23T13:46:09.628Z",
  "cards": [
   {
    "id": "t1",
@@ -554,7 +554,7 @@
     {
      "id": "b01",
      "text": "2.1 Autenticar e renovar o token (POST /public/oauth/token)",
-     "done": false
+     "done": true
     },
     {
      "id": "b02",
