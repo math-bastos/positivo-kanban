@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:16:48.041Z",
+ "updated": "2026-12-23T16:16:56.181Z",
  "cards": [
   {
    "id": "t1",
@@ -407,7 +407,7 @@
     {
      "id": "e01",
      "text": "7.1 (Agora) Definir metas: notas por segundo, pico e tempo máximo de entrega",
-     "done": false
+     "done": true
     },
     {
      "id": "e02",
