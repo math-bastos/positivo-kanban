@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:12:14.940Z",
+ "updated": "2026-12-23T13:12:55.421Z",
  "cards": [
   {
    "id": "t1",
@@ -589,7 +589,7 @@
     {
      "id": "b09",
      "text": "Boa prática: retry com espera crescente e respeito ao limite de requisições (429)",
-     "done": false
+     "done": true
     },
     {
      "id": "b10",
