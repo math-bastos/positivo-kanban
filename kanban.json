@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:46:22.287Z",
+ "updated": "2026-12-23T14:37:31.835Z",
  "cards": [
   {
    "id": "t1",
@@ -762,6 +762,67 @@
     {
      "id": "n10",
      "text": "Boa prática: erro de validação claro (400 dizendo o campo) e registro de tudo que chegou, para reprocessar",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "est1",
+   "frente": "split",
+   "status": "fila",
+   "code": "EST-01",
+   "tag": "Estudo",
+   "title": "Análise e estudo do protocolo Protobuf",
+   "note": "Estudo para decidir se o Protobuf vale a pena no middleware e onde. A conclusão vira um ADR.",
+   "checklist": [
+    {
+     "id": "p01",
+     "text": "Entender o Protobuf: arquivos .proto, tipos, mensagens e como evoluir o esquema sem quebrar quem já usa",
+     "done": false
+    },
+    {
+     "id": "p02",
+     "text": "Mapear onde caberia no middleware: mensagens da fila entre workers, API direta do cliente (INT-01) ou gRPC entre serviços",
+     "done": false
+    },
+    {
+     "id": "p03",
+     "text": "Comparar com JSON: tamanho, velocidade, legibilidade, depuração e ferramentas",
+     "done": false
+    },
+    {
+     "id": "p04",
+     "text": "Prova de conceito em .NET 10 (Google.Protobuf e Grpc.Tools) serializando um documento fiscal real",
+     "done": false
+    },
+    {
+     "id": "p05",
+     "text": "Medir tamanho e tempo com o volume do teste curto (7.3 do PERF-01)",
+     "done": false
+    },
+    {
+     "id": "p06",
+     "text": "Confirmar o limite: a API do SplitHub é JSON, então a borda com o SplitHub continua em JSON",
+     "done": false
+    },
+    {
+     "id": "p07",
+     "text": "Registrar a conclusão num ADR: usar ou não, onde e por quê",
+     "done": false
+    },
+    {
+     "id": "p08",
+     "text": "Boa prática: nunca usar double para dinheiro: valor monetário em texto decimal (ou unidades e nanos), como no resto do projeto",
+     "done": false
+    },
+    {
+     "id": "p09",
+     "text": "Boa prática: null não é zero: usar optional ou wrappers, porque o proto3 sem optional não distingue campo ausente de zero",
+     "done": false
+    },
+    {
+     "id": "p10",
+     "text": "Boa prática: nunca reaproveitar o número de um campo; campos removidos viram reserved",
      "done": false
     }
    ]
