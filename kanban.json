@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:11:22.101Z",
+ "updated": "2026-12-23T16:11:46.048Z",
  "cards": [
   {
    "id": "t1",
@@ -503,7 +503,7 @@
     {
      "id": "r07",
      "text": "Ler o retorno do pagamento no ERP: Pix (end_to_end_id, txid) ou boleto pelo retorno CNAB 240 (segmentos J, O e Z)",
-     "done": false
+     "done": true
     },
     {
      "id": "r08",
@@ -518,7 +518,7 @@
     {
      "id": "r10",
      "text": "Reconciliar guias, créditos e débitos periodicamente, pelo balances e não pelo status",
-     "done": false
+     "done": true
     },
     {
      "id": "r11",
@@ -528,17 +528,17 @@
     {
      "id": "r12",
      "text": "Boa prática: enviar comprovante só com pagamento efetivado (ocorrência 00 FEBRABAN); agendamento (BD) não comprova",
-     "done": false
+     "done": true
     },
     {
      "id": "r13",
      "text": "Boa prática: conferir antes de enviar: valor pago = valor do título − descontos + juros e multa",
-     "done": false
+     "done": true
     },
     {
      "id": "r14",
      "text": "Boa prática: CBS e IBS sempre separados: uma guia, um pagamento e um comprovante por tributo",
-     "done": false
+     "done": true
     },
     {
      "id": "r15",
