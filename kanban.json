@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:09:36.834Z",
+ "updated": "2026-12-23T16:09:49.946Z",
  "cards": [
   {
    "id": "t1",
@@ -160,22 +160,22 @@
     {
      "id": "p02",
      "text": "Gitleaks (ou o da infra do cliente) — segredos no código",
-     "done": false
+     "done": true
     },
     {
      "id": "p03",
      "text": "Semgrep — falhas no código (SAST)",
-     "done": false
+     "done": true
     },
     {
      "id": "p04",
      "text": "OSV-Scanner e lockfile do NuGet — dependências vulneráveis (SCA)",
-     "done": false
+     "done": true
     },
     {
      "id": "p05",
      "text": "xUnit e Testcontainers no pipeline — testes do backend",
-     "done": false
+     "done": true
     },
     {
      "id": "p06",
@@ -185,7 +185,7 @@
     {
      "id": "p07",
      "text": "dotnet format e CA1502 — qualidade do código (backend)",
-     "done": false
+     "done": true
     },
     {
      "id": "p08",
@@ -195,7 +195,7 @@
     {
      "id": "p09",
      "text": "coverlet, ReportGenerator e diff-cover — cobertura de testes (backend)",
-     "done": false
+     "done": true
     },
     {
      "id": "p10",
@@ -240,12 +240,12 @@
     {
      "id": "p18",
      "text": "Trivy — imagem de contêiner",
-     "done": false
+     "done": true
     },
     {
      "id": "p19",
      "text": "ZAP — aplicação rodando (DAST)",
-     "done": false
+     "done": true
     },
     {
      "id": "p20",
@@ -255,7 +255,7 @@
     {
      "id": "p21",
      "text": "ZAP (API scan com ataque ativo) e Nuclei — pentest mínimo automatizado, em ambiente local com dados falsos",
-     "done": false
+     "done": true
     }
    ]
   },
