@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:52:47.613Z",
+ "updated": "2026-12-28T16:53:01.791Z",
  "cards": [
   {
    "id": "t1",
@@ -600,7 +600,7 @@
     {
      "id": "a07",
      "text": "Boa prática: guardar a última marca lida por view, para retomar depois de falha sem pular nem repetir",
-     "done": false
+     "done": true
     },
     {
      "id": "a08",
