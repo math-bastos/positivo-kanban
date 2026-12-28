@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:01:48.265Z",
+ "updated": "2026-12-28T22:02:03.880Z",
  "cards": [
   {
    "id": "t1",
@@ -682,7 +682,7 @@
     {
      "id": "d06",
      "text": "4.6 Recuperar eventos perdidos (GET /v1/events)",
-     "done": false
+     "done": true
     },
     {
      "id": "d07",
