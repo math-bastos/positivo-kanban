@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:02:03.880Z",
+ "updated": "2026-12-28T22:02:41.995Z",
  "cards": [
   {
    "id": "t1",
@@ -433,7 +433,7 @@
     {
      "id": "e06",
      "text": "7.5 (Antes dos grandes) Envio sempre em lote: conferir",
-     "done": false
+     "done": true
     },
     {
      "id": "e07",
@@ -453,7 +453,7 @@
     {
      "id": "e10",
      "text": "Boa prática: cada teste registra volume, tempo, erros e gargalo, para comparar os degraus",
-     "done": false
+     "done": true
     },
     {
      "id": "imxxor4yjby5",
