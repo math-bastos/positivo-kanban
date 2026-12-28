@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:53:50.636Z",
+ "updated": "2026-12-28T16:54:06.970Z",
  "cards": [
   {
    "id": "t1",
@@ -448,7 +448,7 @@
     {
      "id": "e09",
      "text": "Boa prática: medir antes de otimizar: o 7.3 vira a linha de base dos próximos testes",
-     "done": false
+     "done": true
     },
     {
      "id": "e10",
