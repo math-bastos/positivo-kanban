@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:01:22.990Z",
+ "updated": "2026-12-28T22:01:48.265Z",
  "cards": [
   {
    "id": "t1",
@@ -1012,7 +1012,7 @@
     {
      "id": "c08",
      "text": "Boa prática: IBS e CBS nunca somados: dois créditos, dois débitos, dois eventos",
-     "done": false
+     "done": true
     }
    ]
   },
