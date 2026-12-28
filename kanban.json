@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:41:35.114Z",
+ "updated": "2026-12-28T22:01:22.990Z",
  "cards": [
   {
    "id": "t1",
@@ -992,7 +992,7 @@
     {
      "id": "c04",
      "text": "3.4 Manter credit.appropriated para quando o SplitHub passar a emitir (depende do SplitHub)",
-     "done": false
+     "done": true
     },
     {
      "id": "c05",
@@ -1002,7 +1002,7 @@
     {
      "id": "c06",
      "text": "Boa prática: eventos não têm ordem: usar record_version e aplicar o registro inteiro, nunca deltas",
-     "done": false
+     "done": true
     },
     {
      "id": "c07",
