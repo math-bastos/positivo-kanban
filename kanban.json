@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:53:01.791Z",
+ "updated": "2026-12-28T16:53:50.636Z",
  "cards": [
   {
    "id": "t1",
@@ -418,7 +418,7 @@
     {
      "id": "e03",
      "text": "7.2 (Janeiro) Métricas e alarmes: idade da fila, erros, CPU e disco do banco; conferir o que já existe",
-     "done": false
+     "done": true
     },
     {
      "id": "e04",
