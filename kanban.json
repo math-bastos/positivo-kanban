@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:54:22.065Z",
+ "updated": "2026-12-28T16:52:34.390Z",
  "cards": [
   {
    "id": "t1",
@@ -840,12 +840,12 @@
     {
      "id": "c01",
      "text": "3.1 Receber, conferir assinatura e deduplicar",
-     "done": false
+     "done": true
     },
     {
      "id": "c02",
      "text": "3.2 PRIORIDADE: tratar credit.batch_registered buscando GET /v1/credits?registered_at=… com paginação",
-     "done": false
+     "done": true
     },
     {
      "id": "c04",
