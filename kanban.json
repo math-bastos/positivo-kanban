@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:52:34.390Z",
+ "updated": "2026-12-28T16:52:47.613Z",
  "cards": [
   {
    "id": "t1",
@@ -677,7 +677,7 @@
     {
      "id": "d05",
      "text": "4.5 Buscar crédito e débito (GET /v1/credits, /v1/debits) e levar ao ERP: hoje só na conciliação, conferir",
-     "done": false
+     "done": true
     },
     {
      "id": "d06",
