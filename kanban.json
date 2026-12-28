@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:54:06.970Z",
+ "updated": "2026-12-28T21:41:35.114Z",
  "cards": [
   {
    "id": "t1",
@@ -824,6 +824,148 @@
     {
      "id": "p10",
      "text": "Boa prática: nunca reaproveitar o número de um campo; campos removidos viram reserved",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "doc1",
+   "frente": "split",
+   "status": "fila",
+   "code": "DOC-01",
+   "tag": "Documentação",
+   "title": "Criação da documentação de arquitetura do middleware",
+   "note": "Documentação viva em apps/middleware/docs (arquitetura, ADRs, pendências, contratos e runbooks), partindo da arquitetura interna já escrita.",
+   "checklist": [
+    {
+     "id": "f01",
+     "text": "Visão de contexto: ERP/SAP, Databricks, middleware, SplitHub e Fisco (C4 nível 1)",
+     "done": false
+    },
+    {
+     "id": "f02",
+     "text": "Contêineres e componentes: API, workers, fila, banco e conectores (C4 níveis 2 e 3)",
+     "done": false
+    },
+    {
+     "id": "f03",
+     "text": "Fluxos de ida e volta em sequência: documento fiscal, webhooks, guias/DARF e comprovante",
+     "done": false
+    },
+    {
+     "id": "f04",
+     "text": "Modelo de dados e de-para (ERP → SplitHub), com a origem de cada campo",
+     "done": false
+    },
+    {
+     "id": "f05",
+     "text": "Integrações e contratos: spec SplitHub v2.10.1, APIs do cliente (D-09) e CNAB 240",
+     "done": false
+    },
+    {
+     "id": "f06",
+     "text": "Segurança: autenticação, segredos, HMAC dos webhooks e o que nunca vai para log",
+     "done": false
+    },
+    {
+     "id": "f07",
+     "text": "Operação: implantação, monitoramento, alertas e runbooks de falha",
+     "done": false
+    },
+    {
+     "id": "f08",
+     "text": "Atualizar ADRs e pendencias.md (Q1–Q25) com o que foi decidido",
+     "done": false
+    },
+    {
+     "id": "f09",
+     "text": "Revisão com o time e com o cliente",
+     "done": false
+    },
+    {
+     "id": "f10",
+     "text": "Boa prática: diagramas como código (drawio ou Mermaid) versionados junto com o texto",
+     "done": false
+    },
+    {
+     "id": "f11",
+     "text": "Boa prática: cada decisão num ADR curto (contexto, decisão, consequências), nunca editado depois: um novo substitui",
+     "done": false
+    },
+    {
+     "id": "f12",
+     "text": "Boa prática: separar o que está no código do que é hipótese, marcando as hipóteses",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "sim1",
+   "frente": "split",
+   "status": "fila",
+   "code": "SIM-01",
+   "tag": "Demo",
+   "title": "Simuladores do ERP e do SplitHub para demo",
+   "note": "Dois simuladores para demonstrar o fluxo ponta a ponta sem depender do ambiente do cliente nem do sandbox do SplitHub. Só dados fictícios.",
+   "checklist": [
+    {
+     "id": "s01",
+     "text": "Definir o roteiro da demo: o que mostrar, em que ordem e quanto tempo",
+     "done": false
+    },
+    {
+     "id": "s02",
+     "text": "Simulador do ERP: gera fornecedores, contratos e documentos fiscais e expõe as APIs de volta (D-09)",
+     "done": false
+    },
+    {
+     "id": "s03",
+     "text": "Simulador do ERP: recebe guia e DARF e devolve o retorno de pagamento (Pix ou CNAB 240)",
+     "done": false
+    },
+    {
+     "id": "s04",
+     "text": "Simulador do SplitHub: rotas usadas pelo middleware conforme a spec v2.10.1 (fornecedor, contrato, DF, guias, crédito e débito)",
+     "done": false
+    },
+    {
+     "id": "s05",
+     "text": "Simulador do SplitHub: dispara os webhooks assinados (HMAC), inclusive fora de ordem e repetidos",
+     "done": false
+    },
+    {
+     "id": "s06",
+     "text": "Cenários de erro: 400, 429 com Retry-After, timeout e evento perdido",
+     "done": false
+    },
+    {
+     "id": "s07",
+     "text": "Subir tudo junto com um comando (docker compose) e com dados iniciais",
+     "done": false
+    },
+    {
+     "id": "s08",
+     "text": "Painel ou roteiro de tela para acompanhar o fluxo durante a demo",
+     "done": false
+    },
+    {
+     "id": "s09",
+     "text": "Ensaio da demo com o time",
+     "done": false
+    },
+    {
+     "id": "s10",
+     "text": "Boa prática: simulador segue o contrato real (OpenAPI da spec), para não mascarar diferenças",
+     "done": false
+    },
+    {
+     "id": "s11",
+     "text": "Boa prática: cenários determinísticos e reprodutíveis (sementes fixas), para a demo não falhar ao vivo",
+     "done": false
+    },
+    {
+     "id": "s12",
+     "text": "Boa prática: dados 100% fictícios: nenhum CNPJ, nota ou valor real do cliente",
      "done": false
     }
    ]
