@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T16:32:03.967Z",
+ "updated": "2026-12-29T17:35:33.134Z",
  "cards": [
   {
    "id": "t1",
@@ -413,7 +413,7 @@
     {
      "id": "e02",
      "text": "7.8 (Agora) Confirmar com a Eldorado a capacidade testada e o limite de requisições",
-     "done": false
+     "done": true
     },
     {
      "id": "e03",
@@ -443,7 +443,7 @@
     {
      "id": "e08",
      "text": "7.7 (Antes dos grandes) Expurgo das linhas e decisão sobre particionamento",
-     "done": false
+     "done": true
     },
     {
      "id": "e09",
