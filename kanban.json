@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:35:33.134Z",
+ "updated": "2026-12-29T17:43:42.751Z",
  "cards": [
   {
    "id": "t1",
@@ -395,6 +395,77 @@
    "note": "Em construção",
    "tag": "Front",
    "progress": 30
+  },
+  {
+   "id": "sim1",
+   "frente": "split",
+   "status": "andamento",
+   "code": "SIM-01",
+   "tag": "Demo",
+   "title": "Simuladores do ERP e do SplitHub para demo",
+   "note": "Dois simuladores para demonstrar o fluxo ponta a ponta sem depender do ambiente do cliente nem do sandbox do SplitHub. Só dados fictícios.",
+   "checklist": [
+    {
+     "id": "s01",
+     "text": "Definir o roteiro da demo: o que mostrar, em que ordem e quanto tempo",
+     "done": false
+    },
+    {
+     "id": "s02",
+     "text": "Simulador do ERP: gera fornecedores, contratos e documentos fiscais e expõe as APIs de volta (D-09)",
+     "done": false
+    },
+    {
+     "id": "s03",
+     "text": "Simulador do ERP: recebe guia e DARF e devolve o retorno de pagamento (Pix ou CNAB 240)",
+     "done": false
+    },
+    {
+     "id": "s04",
+     "text": "Simulador do SplitHub: rotas usadas pelo middleware conforme a spec v2.10.1 (fornecedor, contrato, DF, guias, crédito e débito)",
+     "done": false
+    },
+    {
+     "id": "s05",
+     "text": "Simulador do SplitHub: dispara os webhooks assinados (HMAC), inclusive fora de ordem e repetidos",
+     "done": false
+    },
+    {
+     "id": "s06",
+     "text": "Cenários de erro: 400, 429 com Retry-After, timeout e evento perdido",
+     "done": false
+    },
+    {
+     "id": "s07",
+     "text": "Subir tudo junto com um comando (docker compose) e com dados iniciais",
+     "done": false
+    },
+    {
+     "id": "s08",
+     "text": "Painel ou roteiro de tela para acompanhar o fluxo durante a demo",
+     "done": false
+    },
+    {
+     "id": "s09",
+     "text": "Ensaio da demo com o time",
+     "done": false
+    },
+    {
+     "id": "s10",
+     "text": "Boa prática: simulador segue o contrato real (OpenAPI da spec), para não mascarar diferenças",
+     "done": false
+    },
+    {
+     "id": "s11",
+     "text": "Boa prática: cenários determinísticos e reprodutíveis (sementes fixas), para a demo não falhar ao vivo",
+     "done": false
+    },
+    {
+     "id": "s12",
+     "text": "Boa prática: dados 100% fictícios: nenhum CNPJ, nota ou valor real do cliente",
+     "done": false
+    }
+   ]
   },
   {
    "id": "io5",
@@ -895,77 +966,6 @@
     {
      "id": "f12",
      "text": "Boa prática: separar o que está no código do que é hipótese, marcando as hipóteses",
-     "done": false
-    }
-   ]
-  },
-  {
-   "id": "sim1",
-   "frente": "split",
-   "status": "fila",
-   "code": "SIM-01",
-   "tag": "Demo",
-   "title": "Simuladores do ERP e do SplitHub para demo",
-   "note": "Dois simuladores para demonstrar o fluxo ponta a ponta sem depender do ambiente do cliente nem do sandbox do SplitHub. Só dados fictícios.",
-   "checklist": [
-    {
-     "id": "s01",
-     "text": "Definir o roteiro da demo: o que mostrar, em que ordem e quanto tempo",
-     "done": false
-    },
-    {
-     "id": "s02",
-     "text": "Simulador do ERP: gera fornecedores, contratos e documentos fiscais e expõe as APIs de volta (D-09)",
-     "done": false
-    },
-    {
-     "id": "s03",
-     "text": "Simulador do ERP: recebe guia e DARF e devolve o retorno de pagamento (Pix ou CNAB 240)",
-     "done": false
-    },
-    {
-     "id": "s04",
-     "text": "Simulador do SplitHub: rotas usadas pelo middleware conforme a spec v2.10.1 (fornecedor, contrato, DF, guias, crédito e débito)",
-     "done": false
-    },
-    {
-     "id": "s05",
-     "text": "Simulador do SplitHub: dispara os webhooks assinados (HMAC), inclusive fora de ordem e repetidos",
-     "done": false
-    },
-    {
-     "id": "s06",
-     "text": "Cenários de erro: 400, 429 com Retry-After, timeout e evento perdido",
-     "done": false
-    },
-    {
-     "id": "s07",
-     "text": "Subir tudo junto com um comando (docker compose) e com dados iniciais",
-     "done": false
-    },
-    {
-     "id": "s08",
-     "text": "Painel ou roteiro de tela para acompanhar o fluxo durante a demo",
-     "done": false
-    },
-    {
-     "id": "s09",
-     "text": "Ensaio da demo com o time",
-     "done": false
-    },
-    {
-     "id": "s10",
-     "text": "Boa prática: simulador segue o contrato real (OpenAPI da spec), para não mascarar diferenças",
-     "done": false
-    },
-    {
-     "id": "s11",
-     "text": "Boa prática: cenários determinísticos e reprodutíveis (sementes fixas), para a demo não falhar ao vivo",
-     "done": false
-    },
-    {
-     "id": "s12",
-     "text": "Boa prática: dados 100% fictícios: nenhum CNPJ, nota ou valor real do cliente",
      "done": false
     }
    ]
