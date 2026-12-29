@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:43:42.751Z",
+ "updated": "2026-12-29T20:15:36.231Z",
  "cards": [
   {
    "id": "t1",
@@ -408,17 +408,17 @@
     {
      "id": "s01",
      "text": "Definir o roteiro da demo: o que mostrar, em que ordem e quanto tempo",
-     "done": false
+     "done": true
     },
     {
      "id": "s02",
      "text": "Simulador do ERP: gera fornecedores, contratos e documentos fiscais e expõe as APIs de volta (D-09)",
-     "done": false
+     "done": true
     },
     {
      "id": "s03",
      "text": "Simulador do ERP: recebe guia e DARF e devolve o retorno de pagamento (Pix ou CNAB 240)",
-     "done": false
+     "done": true
     },
     {
      "id": "s04",
