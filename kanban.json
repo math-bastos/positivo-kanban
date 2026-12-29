@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:02:41.995Z",
+ "updated": "2026-12-29T16:32:03.967Z",
  "cards": [
   {
    "id": "t1",
@@ -966,6 +966,97 @@
     {
      "id": "s12",
      "text": "Boa prática: dados 100% fictícios: nenhum CNPJ, nota ou valor real do cliente",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "evf1",
+   "frente": "split",
+   "status": "fila",
+   "code": "EVF-01",
+   "tag": "Ida e volta",
+   "title": "De-para dos eventos fiscais (puxar do cliente, enviar ao SplitHub e devolver o resultado)",
+   "note": "Base: docs do SplitHub, Eventos / Enviar o lote (eventos-envio.html) e Acompanhar o lote (eventos-retorno.html). Um layout JSON só para os 32 eventos; o lote é validado depois da requisição e o resultado é consultado, sem webhook.",
+   "checklist": [
+    {
+     "id": "v01",
+     "text": "Levantar com o cliente de onde vêm os eventos fiscais no ERP/lake (tabela, campos e frequência) e quais dos 32 códigos a Positivo usa",
+     "done": false
+    },
+    {
+     "id": "v02",
+     "text": "De-para do cabeçalho: tpEvento→event_code, chNFe→df_key, nProt→protocol, nSeqEvento→sequence, dhEvento→event_datetime (com fuso), tpAutor→author.role",
+     "done": false
+    },
+    {
+     "id": "v03",
+     "text": "De-para do info por código: full_payment (112110), accepted (211128…), granted/reason_code (412120/130), internalized, expected_delivery_date (112150), occurrence_date (112130)",
+     "done": false
+    },
+    {
+     "id": "v04",
+     "text": "De-para dos itens: tags vIBS/vCBS/vCred…/vTrib… da NT → items[].ibs e items[].cbs, com a quebra ibs_state e ibs_municipal quando houver",
+     "done": false
+    },
+    {
+     "id": "v05",
+     "text": "Casos especiais: reference nos estornos (211118, 211144, 211154) e no cancelamento 110001; payment no 110300; related_documents no 112130/112160; simples_national no 412140",
+     "done": false
+    },
+    {
+     "id": "v06",
+     "text": "Montar o lote: até 500 eventos por POST /v1/fiscal-events/batch, com batch_reference e Idempotency-Key novo por lote",
+     "done": false
+    },
+    {
+     "id": "v07",
+     "text": "Acompanhar o lote em GET /v1/fiscal-events/batch/{batch_id} até completed, respeitando o Retry-After (o lote não dispara webhook)",
+     "done": false
+    },
+    {
+     "id": "v08",
+     "text": "Volta ao cliente: devolver por evento o outcome (accepted, rejected, duplicate), os errors e os warnings, casando pelo index com o que foi lido",
+     "done": false
+    },
+    {
+     "id": "v09",
+     "text": "Reenvio: montar lote novo só com rejected (corrigidos) e error; duplicate não precisa de ação",
+     "done": false
+    },
+    {
+     "id": "v10",
+     "text": "Usar o ignored_fields e o aviso fields_ignored para corrigir o mapeamento",
+     "done": false
+    },
+    {
+     "id": "v11",
+     "text": "Testes do de-para com um exemplo de cada tipo (nota, item, estorno, cancelamento, pagamento, Simples) e contra o simulador",
+     "done": false
+    },
+    {
+     "id": "v12",
+     "text": "Boa prática: valores em texto decimal, IBS e CBS sempre separados; totals só se bater com a soma dos itens (senão, deixar o SplitHub calcular)",
+     "done": false
+    },
+    {
+     "id": "v13",
+     "text": "Boa prática: chave natural df_key + event_code + sequence guardada no middleware: reenvio é seguro e não duplica",
+     "done": false
+    },
+    {
+     "id": "v14",
+     "text": "Boa prática: tabela de de-para por código versionada e testada, não espalhada em if no código",
+     "done": false
+    },
+    {
+     "id": "v15",
+     "text": "Boa prática: guardar o batch_id e o resultado por evento: o SplitHub só mantém o lote por 90 dias",
+     "done": false
+    },
+    {
+     "id": "v16",
+     "text": "Boa prática: não enviar o que a API não pede (alíquota, CST, XML, textos livres); a chave e o protocolo bastam para recuperar o XML",
      "done": false
     }
    ]
