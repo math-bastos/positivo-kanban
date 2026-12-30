@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:38:54.964Z",
+ "updated": "2026-12-30T18:13:48.475Z",
  "cards": [
   {
    "id": "t1",
@@ -987,7 +987,7 @@
     {
      "id": "v02",
      "text": "De-para do cabeçalho: tpEvento→event_code, chNFe→df_key, nProt→protocol, nSeqEvento→sequence, dhEvento→event_datetime (com fuso), tpAutor→author.role",
-     "done": false
+     "done": true
     },
     {
      "id": "v03",
@@ -1007,7 +1007,7 @@
     {
      "id": "v06",
      "text": "Montar o lote: até 500 eventos por POST /v1/fiscal-events/batch, com batch_reference e Idempotency-Key novo por lote",
-     "done": false
+     "done": true
     },
     {
      "id": "v07",
