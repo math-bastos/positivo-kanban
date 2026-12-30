@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:15:36.231Z",
+ "updated": "2026-12-30T12:38:54.964Z",
  "cards": [
   {
    "id": "t1",
@@ -911,7 +911,7 @@
     {
      "id": "f01",
      "text": "Visão de contexto: ERP/SAP, Databricks, middleware, SplitHub e Fisco (C4 nível 1)",
-     "done": false
+     "done": true
     },
     {
      "id": "f02",
@@ -926,32 +926,32 @@
     {
      "id": "f04",
      "text": "Modelo de dados e de-para (ERP → SplitHub), com a origem de cada campo",
-     "done": false
+     "done": true
     },
     {
      "id": "f05",
      "text": "Integrações e contratos: spec SplitHub v2.10.1, APIs do cliente (D-09) e CNAB 240",
-     "done": false
+     "done": true
     },
     {
      "id": "f06",
      "text": "Segurança: autenticação, segredos, HMAC dos webhooks e o que nunca vai para log",
-     "done": false
+     "done": true
     },
     {
      "id": "f07",
      "text": "Operação: implantação, monitoramento, alertas e runbooks de falha",
-     "done": false
+     "done": true
     },
     {
      "id": "f08",
      "text": "Atualizar ADRs e pendencias.md (Q1–Q25) com o que foi decidido",
-     "done": false
+     "done": true
     },
     {
      "id": "f09",
      "text": "Revisão com o time e com o cliente",
-     "done": false
+     "done": true
     },
     {
      "id": "f10",
@@ -961,12 +961,12 @@
     {
      "id": "f11",
      "text": "Boa prática: cada decisão num ADR curto (contexto, decisão, consequências), nunca editado depois: um novo substitui",
-     "done": false
+     "done": true
     },
     {
      "id": "f12",
      "text": "Boa prática: separar o que está no código do que é hipótese, marcando as hipóteses",
-     "done": false
+     "done": true
     }
    ]
   },
