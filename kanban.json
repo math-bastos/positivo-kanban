@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:12:21.732Z",
+ "updated": "2026-12-30T20:13:00.348Z",
  "cards": [
   {
    "id": "t1",
@@ -448,7 +448,7 @@
     {
      "id": "v09",
      "text": "Reenvio: montar lote novo só com rejected (corrigidos) e error; duplicate não precisa de ação",
-     "done": false
+     "done": true
     },
     {
      "id": "v10",
