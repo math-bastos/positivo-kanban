@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:13:00.348Z",
+ "updated": "2026-12-30T20:35:55.020Z",
  "cards": [
   {
    "id": "t1",
@@ -514,7 +514,7 @@
     {
      "id": "s04",
      "text": "Simulador do SplitHub: rotas usadas pelo middleware conforme a spec v2.10.1 (fornecedor, contrato, DF, guias, crédito e débito)",
-     "done": false
+     "done": true
     },
     {
      "id": "s05",
@@ -524,7 +524,7 @@
     {
      "id": "s06",
      "text": "Cenários de erro: 400, 429 com Retry-After, timeout e evento perdido",
-     "done": false
+     "done": true
     },
     {
      "id": "s07",
@@ -544,7 +544,7 @@
     {
      "id": "s10",
      "text": "Boa prática: simulador segue o contrato real (OpenAPI da spec), para não mascarar diferenças",
-     "done": false
+     "done": true
     },
     {
      "id": "s11",
